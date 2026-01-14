@@ -30,6 +30,9 @@ def transformJSON_DBLP_Paper(inputfile,outputfile):
                     newRecord = {"paper_id": record["publication_dblp_key"],
                                 "position": record["author_position"]}
                     newCluster["authorship_Records"].append(newRecord)
+
+                newBlock["Clusters"].append(newCluster)
+
             new_json[newBlock["Block_ID"]] = newBlock
     with open(outputfile, "w") as f:
         json.dump(new_json, f, indent=4)

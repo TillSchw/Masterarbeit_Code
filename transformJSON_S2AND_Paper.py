@@ -75,17 +75,14 @@ def checkIfEveryPositionExist(inputfile):
 def S2AND_Signaturen_grouped_by_paper_IDs(inputfile,outputfile):
     with open(inputfile, 'r') as file:
         data = json.load(file)
-        counter = 0
+
         new_json = {}
         for key in data:
-            # print(element_json)
-            # print(data[element_json])
-            # element = key
+
             keyInNewJSON = str(data[key]["paper_id"])
             if keyInNewJSON in new_json.keys():
                 new_json[keyInNewJSON].append(data[key])
-                #counter += 1
-                #print(keyInNewJSON)
+
             else:
                 new_json[keyInNewJSON] = [data[key]]
 
@@ -153,7 +150,14 @@ def S2AND_Papers_to_new_standard_with_Signatures( inputfile_Paper, inputfile_Sig
         for key in data:
 
             new_element = {"paper_id": data[key]["paper_id"], "title": data[key]["title"], "year": data[key]["year"],
-                           "abstract": data[key]["abstract"]}
+                           "abstract": data[key]["abstract"], "citation_id":[data[key]["paper_id"]]}
+
+
+            new_stream = data[key]["journal_name"]
+            if new_stream is None:
+                new_stream = data[key]["venue"]
+            new_element["stream"] =[new_stream]
+
 
             # https://note.nkmk.me/en/python-dict-list-sort/
             new_authors = sorted(data[key]["authors"], key=lambda x: x["position"])
@@ -197,5 +201,5 @@ def S2AND_Papers_to_new_standard_with_Signatures( inputfile_Paper, inputfile_Sig
     with open(outputfile, "w") as f:
         json.dump(new_json, f, indent=4)
 
-S2AND_Papers_to_new_standard_with_Signatures("data/kisti_papers.json","data/kisti_signatures_PAPERID.json","data/endResult_1.json")
+S2AND_Papers_to_new_standard_with_Signatures("data/kisti_papers.json","data/kisti_signatures_PAPERID.json","data/kisti_paper_transformed.json")
 

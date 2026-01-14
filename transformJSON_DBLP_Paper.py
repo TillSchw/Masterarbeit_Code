@@ -18,7 +18,10 @@ def transformJSON_DBLP_Paper(inputfile,outputfile):
             new_element["paper_id"] = data[element]["publication_dblp_key"]
             new_element["title"] = data[element]["title"]
             new_element["year"] = data[element]["year"]
-            new_element["abstract"] = data[element]["abstract"]
+            #new_element["abstract"] = data[element]["abstract"] # Urheberrecht Probleme
+            new_element["citation_id"] = data[element]["omid_list"]
+            new_element["stream"] = data[element]["streams"]
+
 
             author_counter = 0
             new_authors = []
