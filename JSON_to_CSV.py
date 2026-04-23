@@ -1,14 +1,74 @@
 import csv
 import json
 
+from Metriken import year_difference, affiliation_similarity_jaroWinkler, venue_similarity_jaroWinkler, \
+    getCoAuthorDictList
+from Metriken import year_1
+from Metriken import year_2
+from Metriken import venue_exact_match
+from Metriken import venue_similarity_1_3_ngram
+from Metriken import affiliation_exact_match
+from Metriken import affiliation_1_3_ngram
+from Metriken import cited_papers_jaccard
+from Metriken import absolut_together_cited_papers
+from Metriken import cite_each_other
+from Metriken import titles_char_2_4_ngram
+from Metriken import titles_1_3_ngram
 
-def year_difference(data_paper,meta_data):
+
+from Metriken import number_shared_coauthors
+from Metriken import number_shared_coauthors_2
+from Metriken import name_JaroWinkler
+from Metriken import name_Jaro
+from Metriken import exact_same_forename
 
 
-    year1 = data_paper[meta_data["paperID_1"]]["year"]
-    year2 = data_paper[meta_data["paperID_2"]]["year"]
 
-    return  abs(year1 - year2) #DBLP Daten passen nicht zusammen =>Testen mit S2AND Papern
+
+#Hier werden die Features festgelegt die erechnet werden sollen #Früher method_list gennant
+
+"""
+used_methods = {year_difference: True,
+                year_1: True,
+                year_2: True,
+                titles_char_2_4_ngram: True,
+                titles_1_3_ngram: True,
+
+                venue_exact_match: True,
+                venue_similarity_1_3_ngram: True,
+                venue_similarity_jaroWinkler:True,
+
+                affiliation_exact_match:True,
+                affiliation_1_3_ngram: True,
+                affiliation_similarity_jaroWinkler:True,
+
+                cited_papers_jaccard:True,
+                absolut_together_cited_papers:True,
+                cite_each_other: True,
+                number_shared_coauthors:True,
+
+                name_JaroWinkler: True,
+                name_Jaro:True,
+                exact_same_forename:True
+}
+
+"""
+"""
+used_methods={name_JaroWinkler: True,
+              name_Jaro:True,
+                exact_same_forename:True}
+"""
+
+
+
+used_methods={number_shared_coauthors_2: True,
+              number_shared_coauthors:True}
+
+attributeOrder = ["Block","paperID_1","paperID_2","position_1","position_2","cluster_1","cluster_2","equal_cluster"]#Hier wird die Reihenfolge der ersten Attribute festgelegt
+
+
+#Hier Möglicherweise den Block hinzufügen: Kann für Statistik (wie z.B. Anzahl des Vornamens im Block relevant sein)
+
 
 
 
@@ -18,17 +78,6 @@ def write_block_value_list_to_csv(outputfile,block_value_list):
         writer = csv.writer(f, delimiter=";")
         writer.writerows(block_value_list)
 
-
-
-
-
-#Hier werden die Features festgelegt die erechnet werden sollen #Früher method_list gennant
-used_methods = {year_difference: True}
-
-
-
-
-attributeOrder = ["paperID_1","paperID_2","position_1","position_2","cluster_1","cluster_2","equal_cluster"]#Hier wird die Reihenfolge der ersten Attribute festgelegt
 
 def write_csv_header(outputfile):
 
@@ -70,17 +119,31 @@ def transformJSONtoCSV(inputfile_cluster,inputfile_paper, outputfile):
 
     #Idee: Blockweise die CSV-Datei füllen
 
-
+    count = 0
+    length = len(data_cluster)
     for block in data_cluster:
+
+        """
+        count+=1
+        if(count%10==0):
+            print("Block "+ str(count) +" von "+str(length))
+        """
 
         block_value_list = []
 
         #1. Erstelle ein Dict für den Block, das für jedes Paper den tatsächlichen Autor speichert
 
+        #Dabei wird auch für jedes Paper eine Liste mit den Coauthoren-Permuations erzeugt(damit das pro Paper(im Block nur einmal geschieht))
+
+        co_Autoren_dict = {}
+
         paper_cluster_dict = {}
         for cluster in data_cluster[block]["Clusters"]:
             for paper in cluster["authorship_Records"]:
                 paper_cluster_dict[paper["paper_id"]]=cluster["author_id"]
+                co_Autoren_dict[paper["paper_id"]] = getCoAuthorDictList(data_paper,paper["paper_id"] )
+
+
 
 
         for paper1_index in range(len(data_cluster[block]["OriginalBlock"])):
@@ -90,12 +153,14 @@ def transformJSONtoCSV(inputfile_cluster,inputfile_paper, outputfile):
 
 
                 metaAttributes = {
+                "Block":block,
                 "paperID_1" :  data_cluster[block]["OriginalBlock"][paper1_index]["paper_id"],
                 "paperID_2" : data_cluster[block]["OriginalBlock"][paper2_index]["paper_id"],
                 "position_1" : data_cluster[block]["OriginalBlock"][paper1_index]["position"],
                 "position_2" : data_cluster[block]["OriginalBlock"][paper2_index]["position"],
                 "cluster_1": paper_cluster_dict[data_cluster[block]["OriginalBlock"][paper1_index]["paper_id"]],
                 "cluster_2": paper_cluster_dict[data_cluster[block]["OriginalBlock"][paper2_index]["paper_id"]],
+                "co_author_dict"    :co_Autoren_dict,
                 }
                 metaAttributes["equal_cluster"]= metaAttributes["cluster_1"]==metaAttributes["cluster_2"]
 
@@ -126,9 +191,9 @@ def transformJSONtoCSV(inputfile_cluster,inputfile_paper, outputfile):
 
 #transformJSONtoCSV("data/dblp_cluster.json","data/dblp_paper.json","data/outputFile2.csv")
 
-transformJSONtoCSV("data/output_Cluster_1401.json","data/kisti_paper_transformed.json", "data/output_kisti.csv")
+#transformJSONtoCSV("data/output_Cluster_1401.json","data/kisti_paper_transformed.json", "data/output_kisti.csv")
+
+transformJSONtoCSV("data/kisti_cluster_SMALL.json","data/kisti_paper_SMALL.json","data/kisti_CSV_SMALL_1804_CoAuthorTEST_5.csv")
 
 
-
-
-
+#transformJSONtoCSV("data/dblp_cluster_full.json","data/dblp_paper_full.json","data/DBLP_Learning_FULL.csv")
