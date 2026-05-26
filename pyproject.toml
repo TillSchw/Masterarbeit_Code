@@ -1,0 +1,11 @@
+[project]
+name = "ml-and-clustering"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "numpy~=2.2.6",
+    "pandas~=2.3.3",
+    "scikit-learn~=1.8.0",
+    "scipy~=1.17.1",
+    "torch~=2.12.0",
+]
