@@ -1,0 +1,133 @@
+import pickle
+import json
+
+from scipy.cluster.hierarchy import linkage, fcluster
+from scipy.spatial.distance import squareform
+
+
+from collections import defaultdict
+from collections import Counter
+from scipy.cluster.hierarchy import linkage, fcluster
+from scipy.spatial.distance import squareform
+import numpy as np
+
+
+
+
+
+with open("../../data/DistanzMatrizen/distance_matrices.pkl", "rb") as f:
+    data = pickle.load(f)
+
+with open("../../data/NewJSONFormatData/kisti_Cluster_FULL.json", "r") as f:
+    data_json = json.load(f)
+
+
+def createPaperToClusterDict(data_json,blockID):
+    paper_dict = {}
+    #print(data_json[blockID])
+    for cluster_id, cluster in enumerate(data_json[blockID]["Clusters"]):
+        for paper in cluster["authorship_Records"]:
+            paper_dict[paper["paper_id"]] = cluster_id
+    return paper_dict
+
+
+acp_list = []
+aap_list = []
+
+
+json_data = {}
+
+for block in data.keys():
+
+    papers =data[block]["papers"] # Eine Liste mit Papers
+    distMatrix = np.array(data[block]["matrix"])
+    condensed = squareform(distMatrix)
+
+    Z = linkage(condensed, method="average")
+
+
+    labels = fcluster(
+        Z,
+        t=0.5,
+        criterion="distance"
+    )
+
+    #Ground Truth Cluster
+    paper_dict = createPaperToClusterDict(data_json, block)
+
+    labels = labels.astype(int).tolist()
+
+
+
+    #cacluclate average cluster purity (ACP) and the average author purity (AAP)
+
+    # map paper -> predicted cluster
+    pred_clusters = defaultdict(list)
+    true_clusters = defaultdict(list)
+
+    for paper, pred in zip(papers, labels):
+        pred_clusters[pred].append(paper)
+
+    for paper in papers:
+        true_clusters[paper_dict[paper]].append(paper)
+
+
+    #ACP Metrik
+
+    summe_acp = 0
+
+    for pred_cluster in pred_clusters:
+
+        for true_cluster in true_clusters:
+
+
+            summe_acp+= (len(set(true_clusters[true_cluster]).intersection(pred_clusters[pred_cluster])))**2/len(pred_clusters[pred_cluster])
+
+
+
+
+
+
+    acp = summe_acp / len(papers)
+    # print("OWN ACP VALUE: ", acp  )
+
+    acp_list.append(acp)
+
+
+
+    #AAP Metrik
+    summe_aap = 0
+
+    for true_cluster in true_clusters:
+
+        for pred_cluster in pred_clusters:
+            summe_aap += (len(set(pred_clusters[pred_cluster]).intersection(true_clusters[true_cluster]))) ** 2 / len(
+                true_clusters[true_cluster])
+
+    aap = summe_aap / len(papers)
+    #print(aap)
+    aap_list.append(aap)
+
+
+    json_data[block] = {
+        "Predicted Clusters": pred_clusters,
+        "True Clusters": true_clusters,
+        "Metriken": {
+            "ACP":acp,
+            "AAP":aap
+        }
+
+    }
+
+
+
+
+print("Mean ACP:", np.mean(acp_list))
+print("Mean AAP:", np.mean(aap_list))
+
+json_data["Gesamt-Metriken"] = {"Mean-ACP":np.mean(acp_list),
+                                "Mean-AAP": np.mean(aap_list)}
+
+
+with open("../../data/PredictedClusters/predCluster_1", "w") as file:
+    json.dump(json_data, file, indent=4)
