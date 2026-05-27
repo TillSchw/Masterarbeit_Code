@@ -10,15 +10,26 @@ from collections import Counter
 from scipy.cluster.hierarchy import linkage, fcluster
 from scipy.spatial.distance import squareform
 import numpy as np
+from pathlib import Path
 
 
 
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
 
-with open("../../data/DistanzMatrizen/distance_matrices.pkl", "rb") as f:
+distance_matrices_path = PROJECT_ROOT /"data"/"DistanzMatrizen"/"distance_matrices.pkl"
+
+#"data/DistanzMatrizen/distance_matrices.pkl"
+with open(distance_matrices_path, "rb") as f:
     data = pickle.load(f)
 
-with open("../../data/NewJSONFormatData/kisti_Cluster_FULL.json", "r") as f:
+
+
+ground_truth_clusters_path = PROJECT_ROOT / "data" /"NewJSONFormatData"/"kisti_Cluster_FULL.json"
+
+#"data/NewJSONFormatData/kisti_Cluster_FULL.json"
+
+with open(ground_truth_clusters_path, "r") as f:
     data_json = json.load(f)
 
 
@@ -129,5 +140,9 @@ json_data["Gesamt-Metriken"] = {"Mean-ACP":np.mean(acp_list),
                                 "Mean-AAP": np.mean(aap_list)}
 
 
-with open("../../data/PredictedClusters/predCluster_1", "w") as file:
+
+
+predicted_clusters_path = PROJECT_ROOT /"data"/"PredictedClusters"/"predCluster_1.json"
+#data/PredictedClusters/predCluster_1
+with open( predicted_clusters_path, "w") as file:
     json.dump(json_data, file, indent=4)
