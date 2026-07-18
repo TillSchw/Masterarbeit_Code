@@ -81,6 +81,7 @@ def test(dataloader, model, loss_fn):
     correct /= size
     print(f"Test Error: \n Accuracy: {(100*correct):>0.1f}%, Avg loss: {test_loss:>8f} \n")
 
+    return {"Accuracy":  (100*correct) , "Avg_loss": test_loss}
 
 
 def saveModelCheckpoint(model, filename, epoch, optimizer,loss_fn):

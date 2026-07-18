@@ -1,6 +1,6 @@
 import json
 import pickle
-import numpy as np
+
 import torch
 from transformers import AutoTokenizer, AutoModel
 from tqdm import tqdm

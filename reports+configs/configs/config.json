@@ -1,0 +1,11 @@
+{
+    "config_name": "config_1",
+     "path_trainData" : "data/TrainingData/kisti_small_TRAIN_2.csv",
+    "path_validationData" : "data/TrainingData/kisti_small_TEST_2.csv",
+    "path_trainData_1" : "data/TrainingData/kisti_full_TRAIN.csv",
+    "path_validationData_1" : "data/TrainingData/kisti_full_VALIDATION.csv",
+    "path_testData" : "data/TrainingData/kisti_full_TEST.csv",
+    "specifies_structure": false,
+    "number_epochs": 3
+
+}

@@ -1,15 +1,12 @@
 import json
-
+from pathlib import Path
 #ToDO:
 #1. S2AND_Papers_to_new_standard und importAffiliationDataFromSignature in eine Funktion=>Keine Doppelung an Dateien #Erledigt!
 #1.2 Das gleiche könnte man mit der Signatur Datei machen, die ist aber viel kleiner=>Dopplung ist nicht alzu teuer
 
-#2. Feld für Signatur vorhanden, da 3. nicht alle Signaturen Affiliations haben
-#Erledigt signature_available,affiliation_data_available
 
-#3. Check if every Position exists
 
-def S2AND_Papers_to_new_standard(inputfile,outputfile):
+def S2AND_Papers_to_new_standard(inputfile,outputfile): #Veraltete Funktion
 
     #Beibehalten
     #Title, ID, Year
@@ -59,15 +56,6 @@ def S2AND_Papers_to_new_standard(inputfile,outputfile):
 
 
 
-def checkIfEveryPositionExist(inputfile):
-    pass
-
-
-
-
-
-
-
 
 
 #S2AND_Papers_to_new_standard("data/kisti_papers.json", "data/kisti_papers_NEW.json")
@@ -109,7 +97,7 @@ def S2AND_Signaturen_grouped_by_paper_IDs(inputfile,outputfile):
 #S2AND_Signaturen_grouped_by_paper_IDs("data/kisti_signatures.json","data/kisti_signatures_PAPERID.json")
 
 
-def importAffiliationDataFromSignature(inputfile_Signaturen,inputfile_Paper,outputfile):
+def importAffiliationDataFromSignature(inputfile_Signaturen,inputfile_Paper,outputfile): #Veraltet
     with open(inputfile_Signaturen, 'r') as file1, open(inputfile_Paper, 'r') as file2:
         data_Sig = json.load(file1)
         data_Paper = json.load(file2)
@@ -202,5 +190,18 @@ def S2AND_Papers_to_new_standard_with_Signatures( inputfile_Paper, inputfile_Sig
     with open(outputfile, "w") as f:
         json.dump(new_json, f, indent=4)
 
-S2AND_Papers_to_new_standard_with_Signatures("data/kisti_papers.json","data/kisti_signatures_PAPERID.json","data/kisti_Papers_Full.json")
+#S2AND_Papers_to_new_standard_with_Signatures("data/kisti_papers.json","data/kisti_signatures_PAPERID.json","data/kisti_Papers_Full.json")
 
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+data_path_input_signatures = PROJECT_ROOT /"data"/"OriginalData"/"kisti_signatures.json"
+data_path_input_paper = PROJECT_ROOT /"data"/"OriginalData"/"kisti_papers.json"
+
+
+data_path_signatures_by_ID = PROJECT_ROOT /"data"/"OriginalData"/"kisti_signatures_by_Paper.json"
+
+data_path_output = PROJECT_ROOT /"data"/"NewJSONFormatData"/"kisti_Papers.json"
+
+#S2AND_Signaturen_grouped_by_paper_IDs(data_path_input_signatures,data_path_signatures_by_ID)
+
+S2AND_Papers_to_new_standard_with_Signatures(data_path_input_paper , data_path_signatures_by_ID,  data_path_output)

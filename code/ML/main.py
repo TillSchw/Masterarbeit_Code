@@ -14,21 +14,57 @@ from datetime import datetime
 
 from torch.utils.data import DataLoader
 
+from pathlib import Path
+import json
+
+import sys
+
 #Hier werden die verschiedenen Bestandteile zusammengeführt um das Modell zu trainieren
 
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
 
 
 
-#train_dataset = CSVDataset("data/kisti_small_TRAIN.csv")
-#test_dataset = CSVDataset("data/kisti_small_TEST.csv")# Hier werden die Validationsdaten verwenden
 
-#train_dataset  = CSVDataset("data/kisti_small_TEST_2.csv")
-#test_dataset = CSVDataset("data/kisti_small_TEST_2.csv") #Durch unterschiedliche Block größe ist das so sinvoller...
+#Einlesen der Config Informationen
+#Config File enthält Folgende Attribute
+#Name der Configuration
+#Gibt Struktur Neuronales Netzwerk an: True/False
+#Struktur Neuronales Netzwerk
+#Pfad für Trainingsdaten
+#Pfad für Validationsdaten
+#Pfad für Testdata
+#Anzahl Epochen
 
 
-train_dataset  = CSVDataset("data/kisti_full_TRAIN.csv")
-test_dataset = CSVDataset("data/kisti_full_VALIDATION.csv")
+
+
+#Abgeleitete Daten
+#Namen/Ordner für Modelle (jeweils+Timestamp)
+
+
+now = datetime.now()
+timestamp = now.strftime("%d_%m_%y-%H_%M")
+print("timestamp: " , timestamp)
+
+
+config_file = "config2.json" # standard config_file wenn keine über die Console spezifiziert wurde
+if len(sys.argv) > 1:
+    config_file = sys.argv[1]
+
+
+
+with open(PROJECT_ROOT /"reports+configs"/"configs" /config_file, "r") as file:
+    config_data = json.load(file)
+
+
+Path(PROJECT_ROOT/"models"/str( config_data["config_name"] +"_"+ timestamp)).mkdir(parents=True, exist_ok=True)
+
+
+
+train_dataset  = CSVDataset(PROJECT_ROOT / config_data["path_trainData"])#"data/kisti_full_TRAIN.csv")
+test_dataset = CSVDataset(PROJECT_ROOT / config_data["path_validationData"])#"data/kisti_full_VALIDATION.csv")
 
 train_dataloader = DataLoader(train_dataset, batch_size=32, shuffle=True)
 test_dataloader = DataLoader(test_dataset, batch_size=32)
@@ -53,17 +89,34 @@ loss_fn = nn.BCEWithLogitsLoss() #Binäre Klassifikation/ Ist True oder False
 optimizer = torch.optim.Adam(model.parameters(),lr=3e-3)   #lr=1e-3)
 
 
-epochs = 5
+epochs = config_data["number_epochs"]
+
+config_data["trained_models_performance"] =  {}
+
 for t in range(epochs):
     print(f"Epoch {t+1}\n-------------------------------")
     train(train_dataloader, model, loss_fn, optimizer)
-    test(test_dataloader, model, loss_fn)
+    testResult = test(test_dataloader, model, loss_fn)
+
+    filenameModel = PROJECT_ROOT/"models"/str( config_data["config_name"] +"_"+ timestamp+"/"+ config_data["config_name"]+"_epoch_"+str(t+1)+".pth")
+    saveModelCheckpoint(model,filenameModel , t, optimizer, loss_fn)
+
+    config_data["trained_models_performance"][t] = {
+        "epoch":t,
+        "results":testResult,
+    }
+
+
+
+with open(PROJECT_ROOT/"reports+configs"/"reports"/(config_data["config_name"]+"_" +timestamp+"_report.json") , "w") as file:
+    json.dump(config_data, file, indent=4)
+
 print("Done!")
 
 
-now = datetime.now()
-formatted_filename = now.strftime("models/NeuralNet_%d_%m_%y-%H_%M.pth")
+#now = datetime.now()
+#formatted_filename = now.strftime("models/NeuralNet_%d_%m_%y-%H_%M.pth")
 
 
 
-saveModelCheckpoint(model,formatted_filename,epochs,optimizer,loss_fn)
+#saveModelCheckpoint(model,formatted_filename,epochs,optimizer,loss_fn)

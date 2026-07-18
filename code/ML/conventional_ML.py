@@ -4,9 +4,14 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, classification_report
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+train_path = PROJECT_ROOT /"data"/ "TrainingData"/"kisti_full_TRAIN.csv"
+
 
 #Training
-df = pd.read_csv("data/kisti_full_TRAIN.csv")
+df = pd.read_csv(train_path)
 
 X_train = df.drop(["Block","paperID_1", "paperID_2", "cluster_1", "cluster_2","equal_cluster","label"], axis=1)
 y_train = df["label"]                # target label
@@ -15,7 +20,9 @@ y_train = df["label"]                # target label
 
 #Test
 #Training
-df = pd.read_csv("data/kisti_full_VALIDATION.csv")
+
+validation_path = PROJECT_ROOT /"data"/ "TrainingData"/"kisti_full_VALIDATION.csv"
+df = pd.read_csv(validation_path)
 
 X_test = df.drop(["Block","paperID_1", "paperID_2", "cluster_1", "cluster_2","equal_cluster","label"], axis=1)
 y_test = df["label"]                # target label

@@ -1,4 +1,6 @@
 import json
+from pathlib import Path
+
 
 
 def transformJSON_DBLP_Paper(inputfile,outputfile):
@@ -37,6 +39,7 @@ def transformJSON_DBLP_Paper(inputfile,outputfile):
     with open(outputfile, "w") as f:
         json.dump(new_json, f, indent=4)
 
-
-
-transformJSON_DBLP_Paper("data/disambiguation_data_full.json","data/dblp_cluster_full.json")
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+input_path = PROJECT_ROOT /"data"/"OriginalData"/"disambiguation_data.json"
+output_path = PROJECT_ROOT /"data"/"NewJSONFormatData"/"dblp_cluster_full_final.json"
+transformJSON_DBLP_Paper(input_path,output_path)

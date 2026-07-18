@@ -1,0 +1,33 @@
+{
+    "config_name": "config_1",
+    "path_trainData": "data/TrainingData/kisti_small_TRAIN_2.csv",
+    "path_validationData": "data/TrainingData/kisti_small_TEST_2.csv",
+    "path_trainData_1": "data/TrainingData/kisti_full_TRAIN.csv",
+    "path_validationData_1": "data/TrainingData/kisti_full_VALIDATION.csv",
+    "path_testData": "data/TrainingData/kisti_full_TEST.csv",
+    "specifies_structure": false,
+    "number_epochs": 3,
+    "trained_models_performance": {
+        "0": {
+            "epoch": 0,
+            "results": {
+                "Accuracy": 47.420887675664744,
+                "Avg_loss": 1.406538470439796
+            }
+        },
+        "1": {
+            "epoch": 1,
+            "results": {
+                "Accuracy": 44.63856030735012,
+                "Avg_loss": 1.2856260848244867
+            }
+        },
+        "2": {
+            "epoch": 2,
+            "results": {
+                "Accuracy": 39.67849560206248,
+                "Avg_loss": 1.3545315581537123
+            }
+        }
+    }
+}
