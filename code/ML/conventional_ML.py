@@ -1,14 +1,21 @@
 #Konventionelles ML um Datenqualität, etc. zu überprüfen
+import pickle
 
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, classification_report
 from pathlib import Path
+from datetime import datetime
+import json
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 train_path = PROJECT_ROOT /"data"/ "TrainingData"/"kisti_full_TRAIN.csv"
 
+
+name = "RandomForrest_1"
+now = datetime.now()
+timestamp = now.strftime("%d_%m_%y-%H_%M")
 
 #Training
 df = pd.read_csv(train_path)
@@ -53,3 +60,17 @@ print("Accuracy:", accuracy)
 
 print("\nDetailed report:")
 print(classification_report(y_test, y_pred))
+
+report = classification_report(y_test, y_pred, output_dict=True)
+report_name = name+"_"+timestamp+"_report.json"
+with open(PROJECT_ROOT/"reports+configs"/"reports"/report_name, "w") as f:
+    json.dump(report, f, indent=4)
+
+#Modell abspeichern
+
+
+
+name_model = name +"_"+ timestamp +".pkl"
+
+with open(PROJECT_ROOT/"models"/name_model, "wb") as f:
+    pickle.dump(model, f)

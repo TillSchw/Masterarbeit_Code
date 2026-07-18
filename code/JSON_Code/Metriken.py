@@ -163,6 +163,12 @@ def cited_papers_jaccard(data_paper,meta_data):
 
 
 #
+def citation_data_avaiable(data_paper,meta_data): #Gibt 1 zurück wenn für beide Paper zitierte Paper vorliegen, ansonsten 0
+    ref_1 = set(get_reference_IDs(data_paper[meta_data["paperID_1"]]["references"]))
+    ref_2 = set(get_reference_IDs(data_paper[meta_data["paperID_2"]]["references"]))
+    if len(ref_1) == 0 or len(ref_2) == 0:
+        return 0
+    return 1
 
 
 

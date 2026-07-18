@@ -6,20 +6,37 @@ from transformers import AutoTokenizer, AutoModel
 from tqdm import tqdm
 from pathlib import Path
 
+import sys
+from datetime import datetime
 
+#Wenn von der Kommandozeile aufgerufen: 1. Argument: Name der Datei in NewJSONFormatData, 2. Argument: Name der Datei der Embeddings
 
 
 MODEL_NAME = "allenai/specter2_base"
+print("device: " + ("cuda" if torch.cuda.is_available() else "cpu"))
+
 
 tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
 model = AutoModel.from_pretrained(MODEL_NAME)
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
 model.to(device)
 model.eval()
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
-data_path = PROJECT_ROOT /"data"/"NewJSONFormatData"/"kisti_paper_SMALL.json"
+
+
+
+
+data_file = "kisti_paper_SMALL.json"
+if len(sys.argv) > 1:
+    data_file = sys.argv[1]
+
+
+
+print("datafile: " , data_file)
+data_path = PROJECT_ROOT /"data"/"NewJSONFormatData"/data_file
 
 
 with open(data_path, "r", encoding="utf-8") as f:
@@ -65,8 +82,13 @@ with torch.no_grad():
 print(f"Created {len(embeddings)} embeddings")
 
 
+embedding_file = "embeddings_2.pkl"
+if len(sys.argv) > 2:
+    data_file = sys.argv[2]
 
-embedding_path = PROJECT_ROOT /"data"/"Embeddings"/"embeddings_1.pkl"
+
+
+embedding_path = PROJECT_ROOT /"data"/"Embeddings"/embedding_file
 
 with open(embedding_path, "wb") as f:
     pickle.dump(embeddings, f)
