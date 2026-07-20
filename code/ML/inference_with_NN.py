@@ -5,6 +5,11 @@ from MyNeuralNetwork import Model
 import torch
 import pandas as pd
 
+
+from pathlib import Path
+
+
+
 def createPredictions(csv_inputfile,model_path,outputfile_csv):
     #Import Data # Wichtig um zu wissen welche Dimension NN haben muss
     #Aufpassen dass Features mit denen das NN trainiert wurde mit denen übereinstimmen für die Vorhersagen generiert werden sollen
@@ -71,7 +76,7 @@ def createPredictions(csv_inputfile,model_path,outputfile_csv):
 
 
 
-    cols = ["cluster_1", "cluster_2", "label"]
+    cols = ["cluster_1", "position_1",  "cluster_2","position_2",  "label"]
 
     meta_df[cols] = (
         meta_df[cols]
@@ -86,13 +91,20 @@ def createPredictions(csv_inputfile,model_path,outputfile_csv):
 
 
 
-inputfile = "data/kisti_full_VALIDATION.csv"
 
-model_path = "models/NeuralNet_30_04_26-00_09.pth"
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
-outputfile_csv = "predictions/pred5.csv"
+inputfile = "kisti_full_VALIDATION.csv"
+input_path = PROJECT_ROOT /"data"/"TrainingData"/ inputfile
 
-createPredictions(inputfile, model_path, outputfile_csv)
+model_name = "NeuralNet_30_04_26-00_09.pth"
+model_path =  PROJECT_ROOT/ "models" / model_name
+
+outputfile_csv =  "pred6_2007.csv"
+output_path = PROJECT_ROOT/"data"/"PredictedSimilarities"/outputfile_csv
+
+
+createPredictions(input_path, model_path, output_path)
 
 
 

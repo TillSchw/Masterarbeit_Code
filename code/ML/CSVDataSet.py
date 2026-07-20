@@ -19,6 +19,9 @@ class CSVDataset(Dataset):
         csv_data = pd.read_csv(csv_file)
 
         self.metadata = csv_data[self.values_to_drop].copy()
+        self.metadata["position_1"] = csv_data["position_1"]
+        self.metadata["position_2"] = csv_data["position_2"]
+
 
         y_temp = csv_data[self.label].astype("float32")
 

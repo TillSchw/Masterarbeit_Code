@@ -17,7 +17,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
 
-distance_matrices_path = PROJECT_ROOT /"data"/"DistanzMatrizen"/"distance_matrices.pkl"
+distance_matrices_path = PROJECT_ROOT /"data"/"DistanzMatrizen"/"distance_matrices_3.pkl"
 
 #"data/DistanzMatrizen/distance_matrices.pkl"
 with open(distance_matrices_path, "rb") as f:
@@ -38,7 +38,10 @@ def createPaperToClusterDict(data_json,blockID):
     #print(data_json[blockID])
     for cluster_id, cluster in enumerate(data_json[blockID]["Clusters"]):
         for paper in cluster["authorship_Records"]:
-            paper_dict[paper["paper_id"]] = cluster_id
+            #paper_dict[paper["paper_id"]] = cluster_id #Alte Version mit nur Paper ID als Identfier=>Umstieg auf Authorship Records
+            paper_dict[paper["paper_id"]+"#"+str(paper["position"])] = cluster_id
+
+
     return paper_dict
 
 
@@ -50,7 +53,7 @@ json_data = {}
 
 for block in data.keys():
 
-    papers =data[block]["papers"] # Eine Liste mit Papers
+    papers =data[block]["papers"] # Eine Liste mit Papers # Jetzt mit Authorship Records
     distMatrix = np.array(data[block]["matrix"])
     condensed = squareform(distMatrix)
 
@@ -141,8 +144,8 @@ json_data["Gesamt-Metriken"] = {"Mean-ACP":np.mean(acp_list),
 
 
 
-
-predicted_clusters_path = PROJECT_ROOT /"data"/"PredictedClusters"/"predCluster_1.json"
+outputFileName = "predCluster_2007.json"
+predicted_clusters_path = PROJECT_ROOT /"data"/"PredictedClusters"/outputFileName
 #data/PredictedClusters/predCluster_1
 with open( predicted_clusters_path, "w") as file:
     json.dump(json_data, file, indent=4)
