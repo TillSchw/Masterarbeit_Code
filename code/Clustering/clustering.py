@@ -1,6 +1,6 @@
 import pickle
 import json
-
+import pyandre
 from scipy.cluster.hierarchy import linkage, fcluster
 from scipy.spatial.distance import squareform
 
@@ -48,12 +48,15 @@ def createPaperToClusterDict(data_json,blockID):
 acp_list = []
 aap_list = []
 
+acp_list_pyandre = []
+aap_list_pyandre = []
+
 
 json_data = {}
 
 for block in data.keys():
 
-    papers =data[block]["papers"] # Eine Liste mit Papers # Jetzt mit Authorship Records
+    papers =data[block]["papers"] # Eine Liste mit Papers # Jetzt mit Authorship Records # Name der Variable bleibt aus Legacy Gründen bestehen
     distMatrix = np.array(data[block]["matrix"])
     condensed = squareform(distMatrix)
 
@@ -86,7 +89,9 @@ for block in data.keys():
         true_clusters[paper_dict[paper]].append(paper)
 
 
-    #ACP Metrik
+    #Erzeugen experimentell die gleichen Werte
+    """
+    #ACP Metrik 
 
     summe_acp = 0
 
@@ -120,7 +125,47 @@ for block in data.keys():
 
     aap = summe_aap / len(papers)
     #print(aap)
-    aap_list.append(aap)
+    aap_list.append(aap) """
+
+
+
+    #Pyandre Metriken
+
+    #Dict PaperID zu arid
+    arid_dict = {}
+    for paper in papers:
+        arid_dict[paper] = pyandre.Arid(paper)
+
+
+    #Theoretische Cluster
+    t_Clusters = []
+    for true_cluster in true_clusters:
+        new_cluster = []
+        for paper in true_clusters[true_cluster]:
+            new_cluster.append(arid_dict[paper])
+        t_Clusters.append(
+            pyandre.Cluster(new_cluster)
+        )
+
+    #Empirische Cluster
+    e_Clusters = []
+    for pred_cluster in pred_clusters:
+        new_cluster = []
+        for paper in pred_clusters[pred_cluster]:
+            new_cluster.append(arid_dict[paper])
+        e_Clusters.append(
+            pyandre.Cluster(new_cluster)
+        )
+
+    result = pyandre.Result(t_Clusters, e_Clusters)
+
+    acp = result.compute_average_cluster_purity()
+    acp_list_pyandre.append(acp)
+
+    aap = result.compute_average_author_purity()
+    aap_list_pyandre.append(aap)
+
+
 
 
     json_data[block] = {
@@ -128,7 +173,8 @@ for block in data.keys():
         "True Clusters": true_clusters,
         "Metriken": {
             "ACP":acp,
-            "AAP":aap
+            "AAP":aap,
+
         }
 
     }
@@ -136,15 +182,22 @@ for block in data.keys():
 
 
 
-print("Mean ACP:", np.mean(acp_list))
-print("Mean AAP:", np.mean(aap_list))
+#print("Mean ACP:", np.mean(acp_list))
+print("Mean ACP:", np.mean(acp_list_pyandre))
 
-json_data["Gesamt-Metriken"] = {"Mean-ACP":np.mean(acp_list),
-                                "Mean-AAP": np.mean(aap_list)}
+#print("Mean AAP:", np.mean(aap_list))
+print("Mean AAP:", np.mean(aap_list_pyandre))
 
 
 
-outputFileName = "predCluster_2007.json"
+json_data["Gesamt-Metriken"] = {
+                                "Mean-ACP": np.mean(acp_list_pyandre),
+                                "Mean-AAP": np.mean(aap_list_pyandre)
+                                }
+
+
+
+outputFileName = "predCluster_2607_1.json"
 predicted_clusters_path = PROJECT_ROOT /"data"/"PredictedClusters"/outputFileName
 #data/PredictedClusters/predCluster_1
 with open( predicted_clusters_path, "w") as file:

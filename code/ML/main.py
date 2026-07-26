@@ -49,7 +49,7 @@ timestamp = now.strftime("%d_%m_%y-%H_%M")
 print("timestamp: " , timestamp)
 
 
-config_file = "config2.json" # standard config_file wenn keine über die Console spezifiziert wurde
+config_file = "config3.json" # standard config_file wenn keine über die Console spezifiziert wurde
 if len(sys.argv) > 1:
     config_file = sys.argv[1]
 
@@ -79,8 +79,14 @@ device = torch.accelerator.current_accelerator().type if torch.accelerator.is_av
 print(f"Using {device} device")
 
 
+if config_data["specifies_structure"] == False:
+    print("Using Standard Neuronal Net Configuration")
+    model = Model(input_dim=X.shape[1]).to(device)
 
-model = Model(input_dim=X.shape[1]).to(device)
+else:
+    print("Using specified Architecture from Configuration")
+    model = Model(input_dim=X.shape[1],description=config_data["structure_description"]).to(device)
+
 print(model)
 
 

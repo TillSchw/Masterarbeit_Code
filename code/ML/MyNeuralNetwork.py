@@ -4,20 +4,60 @@ import torch
 import torch.nn as nn
 
 class Model(nn.Module):
-    def __init__(self, input_dim):
+    def __init__(self, input_dim, description = None):
         super().__init__()
-        self.net = nn.Sequential(
-            nn.Linear(input_dim, 128),
-            nn.ReLU(),
-            nn.Linear(128, 64),
-            nn.ReLU(),
-            nn.Linear(64, 32),
-            nn.ReLU(),
-            nn.Linear(32, 1)
-        )
+
+        if description is None:
+            self.net = nn.Sequential(
+                nn.Linear(input_dim, 128),
+                nn.ReLU(),
+                nn.Linear(128, 64),
+                nn.ReLU(),
+                nn.Linear(64, 32),
+                nn.ReLU(),
+                nn.Linear(32, 1)
+            )
+        else: # Der * "entpackt" die Liste der übergebenen Komponenten
+            self.net = nn.Sequential(*getNeuralNetComponents(description,input_dim))
+
+
+
+
+
+
 
     def forward(self, x):
         return self.net(x)
+
+
+
+def getNeuralNetComponents(description, input_dim):
+    #Idee bekommt die Konfiguration in Form einer JSON File übergeben und baut daraus das Neuronale Netz
+    #=>Konfiguration muss nur in JSON Files angepasst werden
+
+    layers = []
+    layers.append(getLayer(description[0],input_dim))
+
+    for layer in description[1:]:
+        layers.append(getLayer(layer))
+    return layers
+
+
+
+def getLayer(layer, input_dim = None):
+
+    if not input_dim is None:
+        if layer["layerType"]=="Linear":
+            return nn.Linear(input_dim, layer["outputDim"])
+
+    else:
+        if layer["layerType"]=="Linear":
+            return nn.Linear( layer["inputDim"], layer["outputDim"])
+
+        if layer["layerType"] == "ReLU":
+            return nn.ReLU()
+
+        print("ERROR: layerType not Found")
 
 
 
