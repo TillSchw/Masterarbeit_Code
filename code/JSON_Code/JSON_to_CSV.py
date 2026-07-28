@@ -26,6 +26,10 @@ from Metriken import exact_same_forename
 
 from Metriken import citation_data_avaiable
 
+import sys
+
+
+
 
 #Hier werden die Features festgelegt die erechnet werden sollen #Früher method_list gennant
 
@@ -203,15 +207,36 @@ def transformJSONtoCSV(inputfile_cluster,inputfile_paper, outputfile):
 
 #transformJSONtoCSV("data/output_Cluster_1401.json","data/kisti_paper_transformed.json", "data/output_kisti.csv")
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
-input_path_cluster = PROJECT_ROOT /"data"/"NewJSONFormatData"/"dblp_cluster_full_final.json"
-input_path_paper = PROJECT_ROOT /"data"/"NewJSONFormatData"/"dblp_paper_full_final.json" #Nur auf Helmholz Server(für meinen Laptop zu groß)
-output_path = PROJECT_ROOT /"data"/"TrainingData"/"dblp_training_data.csv"
 
-#transformJSONtoCSV("data/kisti_cluster_SMALL.json","data/kisti_paper_SMALL.json","data/kisti_CSV_SMALL_1807.csv")
+cluster_file = "dblp_cluster_full_final.json"
+if len(sys.argv) > 1:
+    cluster_file = sys.argv[1]
+input_path_cluster = PROJECT_ROOT / "data" / "NewJSONFormatData" / cluster_file
+
+
+paper_file =   "dblp_paper_full_final.json"
+if len(sys.argv) > 2:
+    cluster_file = sys.argv[2]
+input_path_paper = PROJECT_ROOT /"data"/"NewJSONFormatData"/paper_file #Nur auf Helmholz Server(für meinen Laptop zu groß)
+
+
+
+output_file = "generic_Training_Data.csv"
+if len(sys.argv) > 3:
+    cluster_file = sys.argv[3]
+output_path = PROJECT_ROOT /"data"/"TrainingData"/output_file
+
 
 
 transformJSONtoCSV(input_path_cluster,input_path_paper,output_path )
+
+
+
+
+
+
+
+
+#transformJSONtoCSV("data/kisti_cluster_SMALL.json","data/kisti_paper_SMALL.json","data/kisti_CSV_SMALL_1807.csv")
 #transformJSONtoCSV("data/kisti_Cluster_FULL.json","data/kisti_Papers_Full.json","data/kisti_CSV_BIG_2804.csv")
-
-
 #transformJSONtoCSV("data/dblp_cluster_full.json","data/dblp_paper_full.json","data/DBLP_Learning_FULL.csv")
