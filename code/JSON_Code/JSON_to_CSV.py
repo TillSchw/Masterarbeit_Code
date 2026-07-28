@@ -136,11 +136,12 @@ def transformJSONtoCSV(inputfile_cluster,inputfile_paper, outputfile):
     length = len(data_cluster)
     for block in data_cluster:
 
-        """
+
+
         count+=1
-        if(count%10==0):
+        if(count%100==0):
             print("Block "+ str(count) +" von "+str(length))
-        """
+
 
         block_value_list = []
 
