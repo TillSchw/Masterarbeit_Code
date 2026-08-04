@@ -43,7 +43,7 @@ def getNeuralNetComponents(description, input_dim):
     return layers
 
 
-
+"""
 def getLayer(layer):  
     if layer["layerType"] == "Linear":
         return nn.Linear(layer["inputDim"], layer["outputDim"])
@@ -58,7 +58,7 @@ def getLayer(layer, input_dim):
         return nn.Linear(input_dim, layer["outputDim"])
 
 """
-def getLayer(layer, input_dim = None): #Bei normalen funktionen kann einfach überladen werden
+def getLayer(layer, input_dim = None): #Generell keine überladungen in Python
 
     if not input_dim is None:
         if layer["layerType"]=="Linear":
@@ -71,7 +71,7 @@ def getLayer(layer, input_dim = None): #Bei normalen funktionen kann einfach üb
         if layer["layerType"] == "ReLU":
             return nn.ReLU()
 
-        print("ERROR: layerType not Found")"""
+        print("ERROR: layerType not Found")
 
 
 
