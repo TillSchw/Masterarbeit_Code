@@ -1,0 +1,22 @@
+{
+    "config_name": "config_kisti_smallNN",
+     "path_trainData" : "data/TrainingData/kistiFULL_train.csv",
+    "path_validationData" : "data/TrainingData/kistiFULL_val.csv",
+
+    "path_testData" : "data/TrainingData/kistiFULL_test.csv",
+    "specifies_structure": true,
+    "number_epochs": 100,
+
+
+    "structure_description": [
+        {"layerType" :  "Linear", "inputDim": -1, "outputDim":16 },
+        {"layerType": "ReLU"},
+        {"layerType" :  "Linear", "inputDim": 16, "outputDim":8 },
+        {"layerType": "ReLU"},
+        {"layerType" :  "Linear", "inputDim": 8, "outputDim":1 },
+        {"layerType": "ReLU"}
+
+    ]
+
+
+}

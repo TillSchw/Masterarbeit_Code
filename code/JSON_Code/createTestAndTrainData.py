@@ -2,6 +2,9 @@ import json
 import pandas as pd
 import random
 
+import sys
+from pathlib import Path
+
 
 
 
@@ -39,7 +42,7 @@ def partitionBlocks(inputfile, outputfile):
         json.dump(dict, f, indent=4)
 
 
-def partitionBlocks_2(inputfile, outputfile, percent_Train=70, percent_Test=15):
+def partitionBlocks_2(inputfile, outputfile, percent_Train=70, percent_Test=15,seed=42):
 
     if percent_Train+ percent_Test>100:
         print("Mehr als 100%")
@@ -48,8 +51,8 @@ def partitionBlocks_2(inputfile, outputfile, percent_Train=70, percent_Test=15):
 
 
     keys = readBlocks(inputfile)
-
-    random.seed(42)
+    random.seed(seed)
+    #random.seed(42)
     random.shuffle(keys)
 
 
@@ -135,7 +138,40 @@ def create_Train_Validation_Test_Files(csv_inputfile, partition_inputfile, csv_T
 #create_Train_Validation_Test_Files("data/kisti_CSV_SMALL_2804.csv","data/kisti_small_blocks.json",
  #              "data/kisti_small_TRAIN_2.csv","data/kisti_small_VALIDATION_2.csv","data/kisti_small_TEST_2.csv")
 
-partitionBlocks_2("data/kisti_Cluster_FULL.json", "data/kisti_full_blocks.json")
+
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+partition_name = "kistiFUllPartition_60_20_20_42.json"
+partition_path = PROJECT_ROOT /"data"/"TrainTestValidationPartitions"/partition_name
+
+
+cluster_file_Name = "kisti_Cluster_FULL.json"
+cluster_file_path = PROJECT_ROOT /"data"/"NewJSONFormatData"/cluster_file_Name
+
+partitionBlocks_2(cluster_file_path,partition_path,60,20)
+
+
+
+csvFile = "kistiFULL.csv"
+csvPath = PROJECT_ROOT /"data"/"TrainingData"/csvFile
+
+training_file = "kistiFULL_train.csv"
+trainPath = PROJECT_ROOT /"data"/"TrainingData"/training_file
+
+validation_file =  "kistiFULL_val.csv"
+validationPath = PROJECT_ROOT /"data"/"TrainingData"/validation_file
+
+
+
+test_file = "kistiFULL_test.csv"
+testPath = PROJECT_ROOT /"data"/"TrainingData"/test_file
+
+
+
+
+create_Train_Validation_Test_Files (csvPath, partition_path, trainPath,validationPath,testPath)
+
+"""
 create_Train_Validation_Test_Files("data/kisti_CSV_BIG_2804.csv","data/kisti_full_blocks.json",
            "data/kisti_full_TRAIN.csv","data/kisti_full_VALIDATION.csv",
-                                   "data/kisti_full_TEST.csv")
+                                   "data/kisti_full_TEST.csv")"""
