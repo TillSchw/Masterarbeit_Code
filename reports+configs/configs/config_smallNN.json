@@ -13,8 +13,8 @@
         {"layerType": "ReLU"},
         {"layerType" :  "Linear", "inputDim": 16, "outputDim":8 },
         {"layerType": "ReLU"},
-        {"layerType" :  "Linear", "inputDim": 8, "outputDim":1 },
-        {"layerType": "ReLU"}
+        {"layerType" :  "Linear", "inputDim": 8, "outputDim":1 }
+
 
     ]
 

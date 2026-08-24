@@ -209,7 +209,7 @@ def transformJSONtoCSV(inputfile_cluster,inputfile_paper, outputfile):
 #transformJSONtoCSV("data/output_Cluster_1401.json","data/kisti_paper_transformed.json", "data/output_kisti.csv")
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
-cluster_file = "kisti_Cluster_FULL.json"   #"dblp_cluster_full_final.json"
+cluster_file = "kisti_cluster_SMALL.json"   #"dblp_cluster_full_final.json"
 if len(sys.argv) > 1:
     cluster_file = sys.argv[1]
 input_path_cluster = PROJECT_ROOT / "data" / "NewJSONFormatData" / cluster_file
@@ -217,14 +217,14 @@ input_path_cluster = PROJECT_ROOT / "data" / "NewJSONFormatData" / cluster_file
 
 paper_file =   "kisti_Papers.json"   #"dblp_paper_full_final.json"
 if len(sys.argv) > 2:
-    cluster_file = sys.argv[2]
+    paper_file = sys.argv[2]
 input_path_paper = PROJECT_ROOT /"data"/"NewJSONFormatData"/paper_file #Nur auf Helmholz Server(für meinen Laptop zu groß)
 
 
 
-output_file = "kistiFULL.csv"
+output_file = "kistiTEST.csv"
 if len(sys.argv) > 3:
-    cluster_file = sys.argv[3]
+    output_file = sys.argv[3]
 output_path = PROJECT_ROOT /"data"/"TrainingData"/output_file
 
 
