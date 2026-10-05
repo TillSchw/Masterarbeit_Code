@@ -88,7 +88,7 @@ attributeOrder = ["Block","paperID_1","paperID_2","position_1","position_2","clu
 
 def write_block_value_list_to_csv(outputfile,block_value_list):
     with open(outputfile, "a", newline="", encoding="utf-8") as f:
-        writer = csv.writer(f, delimiter=";")
+        writer = csv.writer(f, delimiter=",")
         writer.writerows(block_value_list)
 
 
@@ -109,7 +109,7 @@ def write_csv_header(outputfile):
 
 
     with open(outputfile, "w", newline="", encoding="utf-8") as f:
-        writer = csv.writer(f, delimiter=";")
+        writer = csv.writer(f, delimiter=",")
         writer.writerow(headerList)
 
 

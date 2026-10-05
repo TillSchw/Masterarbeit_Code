@@ -12,7 +12,9 @@ dataPath = PROJECT_ROOT /"data"/"TrainingData"
 
 def print_label_distribution(csvFile):
 
-    df = pd.read_csv(dataPath/csvFile)
+    #df = pd.read_csv(dataPath/csvFile)
+
+    df = pd.read_csv(dataPath/csvFile, sep=None, engine="python")
 
     if "label" not in df.columns:
         raise ValueError("Die CSV enthält keine Spalte 'label'.")
