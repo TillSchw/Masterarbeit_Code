@@ -485,6 +485,7 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "jarowinkler" },
+    { name = "joblib" },
     { name = "levenshtein" },
     { name = "matplotlib" },
     { name = "numpy" },
@@ -500,6 +501,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "jarowinkler", specifier = ">=2.0.1" },
+    { name = "joblib", specifier = ">=1.5.3" },
     { name = "levenshtein", specifier = ">=0.27.3" },
     { name = "matplotlib", specifier = ">=3.10.9" },
     { name = "numpy", specifier = ">=2.2.6" },

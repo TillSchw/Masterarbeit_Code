@@ -225,12 +225,20 @@ def number_shared_coauthors(data_paper, meta_data):
 
     names2 = getNames(coauthors_2)
     names2_initials = namesToInitials(names2)
+
+
     counter = 0
+
+    names2_initials_copy = names2_initials.copy()
+
+
     for name1 in names1_initials:
-        for name2 in names2_initials:
+        for name2 in names2_initials_copy:
             if name1 == name2:
                 #print(name1 + " "+name2)
                 counter+=1
+                names2_initials_copy.remove(name2)#Removt ein einziges Element=>Kein Problem wenn mehrmals der gleiche Name vorkommt
+                break
     return counter
 
 

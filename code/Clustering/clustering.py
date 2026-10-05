@@ -137,7 +137,7 @@ for block in data.keys():
         arid_dict[paper] = pyandre.Arid(paper)
 
 
-    #Theoretische Cluster
+    #Theoretische Cluster #Tatsächliche Cluster
     t_Clusters = []
     for true_cluster in true_clusters:
         new_cluster = []
@@ -147,7 +147,7 @@ for block in data.keys():
             pyandre.Cluster(new_cluster)
         )
 
-    #Empirische Cluster
+    #Empirische Cluster #Vorhergesagte Cluster
     e_Clusters = []
     for pred_cluster in pred_clusters:
         new_cluster = []
