@@ -3,7 +3,7 @@ from pathlib import Path
 import pyandre
 
 
-def evaluate_clusters(jsonfile):
+def evaluate_clusters(data_path):
     """
     Bewertet vorhergesagte Cluster gegenüber den tatsächlichen Clustern
     mit Pyandre.
@@ -40,8 +40,7 @@ def evaluate_clusters(jsonfile):
     # 1. Pfad zur JSON-Datei
     # ---------------------------------------------------------
 
-    PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
-    data_path = PROJECT_ROOT / "data" / "PredictedClusters" / jsonfile
+
 
     # JSON laden
     with open(data_path, "r", encoding="utf-8") as f:
@@ -241,7 +240,10 @@ def evaluate_clusters(jsonfile):
 
 if __name__ == "__main__":
 
-    jsonfile = "predCluster_2607_1.json"
+    PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+    data_path = PROJECT_ROOT / "data" / "PredictedClusters"
+
+    jsonfile = data_path/ "predCluster_2607_1.json"
 
     results = evaluate_clusters(jsonfile)
 
