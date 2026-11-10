@@ -23,8 +23,7 @@ def scale_csv_columns(scaler_path, csv_path, columns ): # ="scaler.pkl"
     scaler = StandardScaler()
     df[columns] = scaler.fit_transform(df[columns])
 
-    scaler_path = Path(scaler_path)
-    scaler_path.parent.mkdir(parents=True, exist_ok=True)
+
 
     joblib.dump(scaler, scaler_path)
 
