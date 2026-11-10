@@ -14,7 +14,7 @@ def print_label_distribution(csvFile):
 
     #df = pd.read_csv(dataPath/csvFile)
 
-    df = pd.read_csv(dataPath/csvFile, sep=None, engine="python")
+    df = pd.read_csv(csvFile, sep=None, engine="python")
 
     if "label" not in df.columns:
         raise ValueError("Die CSV enthält keine Spalte 'label'.")
@@ -59,7 +59,7 @@ def balance_positive_samples(
     if target_ratio <= 0:
         raise ValueError("target_ratio muss größer als 0 sein.")
 
-    df = pd.read_csv(dataPath/csv_file)
+    df = pd.read_csv(csv_file)
 
     if "label" not in df.columns:
         raise ValueError("Die CSV enthält keine Spalte 'label'.")
@@ -74,7 +74,7 @@ def balance_positive_samples(
 
     if desired_pos >= num_pos:
         print("Es müssen keine positiven Beispiele entfernt werden.")
-        df.to_csv(dataPath/output_file, index=False)
+        df.to_csv(output_file, index=False)
         return
 
     positives_sampled = positives.sample(
@@ -90,7 +90,7 @@ def balance_positive_samples(
         random_state=random_state
     ).reset_index(drop=True)
 
-    balanced_df.to_csv(dataPath/output_file, index=False)
+    balanced_df.to_csv(output_file, index=False)
 
     print("Neue Verteilung:")
     print(f"Negative: {len(negatives)}")
@@ -100,14 +100,23 @@ def balance_positive_samples(
 
 
 
-if len(sys.argv) > 1:
+if len(sys.argv) >= 2:
     inputMode = int(sys.argv[1])
 
     if inputMode == 2:
-        balance_positive_samples(*sys.argv[2:])
+
+        inputfile = dataPath/sys.argv[2]
+        outputfile = dataPath/sys.argv[3]
+        if len(sys.argv) == 4:
+            balance_positive_samples(inputfile,outputfile)
+        if len(sys.argv) == 5:
+            balance_positive_samples(inputfile,outputfile,float(sys.argv[4]))
+        if len(sys.argv) == 6:
+            balance_positive_samples(inputfile,outputfile,float(sys.argv[4]),int(sys.argv[5]))
+
 
     else:
-        print_label_distribution(*sys.argv[2:])
+        print_label_distribution(dataPath/sys.argv[2])
 
 
 
