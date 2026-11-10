@@ -23,8 +23,6 @@ def scale_csv_columns(scaler_path, csv_path, columns ): # ="scaler.pkl"
     scaler = StandardScaler()
     df[columns] = scaler.fit_transform(df[columns])
 
-
-
     joblib.dump(scaler, scaler_path)
 
     return df #Veränder Datei erstmal nicht
@@ -59,7 +57,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 if len(sys.argv) > 1:
     modus = sys.argv[1]
 
-    scaler_path =  PROJECT_ROOT / "data" / "models" /"scaler_models" / sys.argv[2]
+    scaler_path =  PROJECT_ROOT / "models" /"scaler_models" / sys.argv[2]
     input_data_path = PROJECT_ROOT / "data" / "TrainingData" / sys.argv[3]
 
     if modus == "0":
