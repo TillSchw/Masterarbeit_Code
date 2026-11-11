@@ -192,16 +192,16 @@ def S2AND_Papers_to_new_standard_with_Signatures( inputfile_Paper, inputfile_Sig
 
 #S2AND_Papers_to_new_standard_with_Signatures("data/kisti_papers.json","data/kisti_signatures_PAPERID.json","data/kisti_Papers_Full.json")
 
+if __name__ == "__main__":
+    PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+    data_path_input_signatures = PROJECT_ROOT /"data"/"OriginalData"/"kisti_signatures.json"
+    data_path_input_paper = PROJECT_ROOT /"data"/"OriginalData"/"kisti_papers.json"
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
-data_path_input_signatures = PROJECT_ROOT /"data"/"OriginalData"/"kisti_signatures.json"
-data_path_input_paper = PROJECT_ROOT /"data"/"OriginalData"/"kisti_papers.json"
 
+    data_path_signatures_by_ID = PROJECT_ROOT /"data"/"OriginalData"/"kisti_signatures_by_Paper.json"
 
-data_path_signatures_by_ID = PROJECT_ROOT /"data"/"OriginalData"/"kisti_signatures_by_Paper.json"
+    data_path_output = PROJECT_ROOT /"data"/"NewJSONFormatData"/"kisti_Papers.json"
 
-data_path_output = PROJECT_ROOT /"data"/"NewJSONFormatData"/"kisti_Papers.json"
+    #S2AND_Signaturen_grouped_by_paper_IDs(data_path_input_signatures,data_path_signatures_by_ID)
 
-#S2AND_Signaturen_grouped_by_paper_IDs(data_path_input_signatures,data_path_signatures_by_ID)
-
-S2AND_Papers_to_new_standard_with_Signatures(data_path_input_paper , data_path_signatures_by_ID,  data_path_output)
+    S2AND_Papers_to_new_standard_with_Signatures(data_path_input_paper , data_path_signatures_by_ID,  data_path_output)

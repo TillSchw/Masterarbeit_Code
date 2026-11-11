@@ -79,18 +79,6 @@ def split_blocks(input_path: str|Path, output_path: str|Path, max_entries: int =
 
 
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
-
-"""
-partition_name = "DBLPfullPartition.json"
-partition_path = PROJECT_ROOT /"data"/"TrainTestValidationPartitions"/partition_name"""
-
-
-partition_name_2 = "DBLPfullPartition_SPLIT_5000.json"
-partition_path_2 = PROJECT_ROOT /"data"/"TrainTestValidationPartitions"/partition_name_2
-
-""" 
-split_blocks(partition_path, partition_path_2)"""
 
 
 def create_block_files(
@@ -167,11 +155,25 @@ def create_block_files(
             f"({len(block_data)} Einträge)"
         )
 
+if __name__ == "__main__":
+    PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
-cluster_file_Name = "dblp_cluster_full_final.json"
-cluster_file_path = PROJECT_ROOT /"data"/"NewJSONFormatData"/cluster_file_Name
+    """
+    partition_name = "DBLPfullPartition.json"
+    partition_path = PROJECT_ROOT /"data"/"TrainTestValidationPartitions"/partition_name"""
 
 
-outputName = "dblpFullCluster"
-outputPath = PROJECT_ROOT /"data"/"NewJSONFormatData"/"dblpFullCluster"
-create_block_files(partition_path_2, cluster_file_path, outputPath)
+    partition_name_2 = "DBLPfullPartition_SPLIT_5000.json"
+    partition_path_2 = PROJECT_ROOT /"data"/"TrainTestValidationPartitions"/partition_name_2
+
+    """ 
+    split_blocks(partition_path, partition_path_2)"""
+
+
+    cluster_file_Name = "dblp_cluster_full_final.json"
+    cluster_file_path = PROJECT_ROOT /"data"/"NewJSONFormatData"/cluster_file_Name
+
+
+    outputName = "dblpFullCluster"
+    outputPath = PROJECT_ROOT /"data"/"NewJSONFormatData"/"dblpFullCluster"
+    create_block_files(partition_path_2, cluster_file_path, outputPath)

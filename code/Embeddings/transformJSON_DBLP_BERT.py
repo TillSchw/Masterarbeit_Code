@@ -10,7 +10,7 @@ import json
 
 
 def transformJSON_DBLP_BERT(inputfile,outputfile):
-    print("FUNKTION BERT WIRD AUSGEFÜHRT")
+    print("FUNKTION Embeddings WIRD AUSGEFÜHRT")
     with open(inputfile, 'r') as file:
         data = json.load(file)
 

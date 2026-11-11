@@ -43,6 +43,10 @@ def partitionBlocks(inputfile, outputfile):
 
 
 def partitionBlocks_2(inputfile, outputfile, percent_Train=70, percent_Test=15,seed=42):
+    #Inputfile = Cluster
+    #Outputfile = JSON-Datei mit einer Liste welcher Block in welchem Datensatz
+
+
 
     if percent_Train+ percent_Test>100:
         print("Mehr als 100%")
@@ -101,7 +105,7 @@ def createTrainAndTestFiles(csv_inputfile, partition_inputfile, csv_TRAIN_output
 
 
 def create_Train_Validation_Test_Files(csv_inputfile, partition_inputfile, csv_TRAIN_outputfile,csv_VALIDATION_outputfile, csv_TEST_outputfile):
-    df = pd.read_csv(csv_inputfile, sep=";")
+    df = pd.read_csv(csv_inputfile, sep=",")
 
     with open(partition_inputfile, 'r') as file:
         data = json.load(file)
@@ -176,13 +180,13 @@ create_Train_Validation_Test_Files("data/kisti_CSV_BIG_2804.csv","data/kisti_ful
            "data/kisti_full_TRAIN.csv","data/kisti_full_VALIDATION.csv",
                                    "data/kisti_full_TEST.csv")"""
 
+if __name__ == "__main__":
+    PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+    partition_name = "DBLPfullPartition.json"
+    partition_path = PROJECT_ROOT /"data"/"TrainTestValidationPartitions"/partition_name
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
-partition_name = "DBLPfullPartition.json"
-partition_path = PROJECT_ROOT /"data"/"TrainTestValidationPartitions"/partition_name
 
+    cluster_file_Name = "dblp_cluster_full_final.json"
+    cluster_file_path = PROJECT_ROOT /"data"/"NewJSONFormatData"/cluster_file_Name
 
-cluster_file_Name = "dblp_cluster_full_final.json"
-cluster_file_path = PROJECT_ROOT /"data"/"NewJSONFormatData"/cluster_file_Name
-
-partitionBlocks_2(cluster_file_path,partition_path,60,20)
+    partitionBlocks_2(cluster_file_path,partition_path,60,20)

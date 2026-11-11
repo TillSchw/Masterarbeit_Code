@@ -3,6 +3,9 @@ import json
 from pathlib import Path
 
 
+from code.JSON_Code.Metriken import *
+
+"""
 from Metriken import year_difference, affiliation_similarity_jaroWinkler, venue_similarity_jaroWinkler, \
     getCoAuthorDictList
 from Metriken import year_1
@@ -25,6 +28,8 @@ from Metriken import name_Jaro
 from Metriken import exact_same_forename
 
 from Metriken import citation_data_avaiable
+"""
+
 
 import sys
 
@@ -207,29 +212,31 @@ def transformJSONtoCSV(inputfile_cluster,inputfile_paper, outputfile):
 #transformJSONtoCSV("data/dblp_cluster.json","data/dblp_paper.json","data/outputFile2.csv")
 
 #transformJSONtoCSV("data/output_Cluster_1401.json","data/kisti_paper_transformed.json", "data/output_kisti.csv")
-PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
-cluster_file = "kisti_cluster_SMALL.json"   #"dblp_cluster_full_final.json"
-if len(sys.argv) > 1:
-    cluster_file = sys.argv[1]
-input_path_cluster = PROJECT_ROOT / "data" / "NewJSONFormatData" / cluster_file
+if __name__ == "__main__":
+    PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
-
-paper_file =   "kisti_Papers.json"   #"dblp_paper_full_final.json"
-if len(sys.argv) > 2:
-    paper_file = sys.argv[2]
-input_path_paper = PROJECT_ROOT /"data"/"NewJSONFormatData"/paper_file #Nur auf Helmholz Server(für meinen Laptop zu groß)
+    cluster_file = "kisti_cluster_SMALL.json"   #"dblp_cluster_full_final.json"
+    if len(sys.argv) > 1:
+        cluster_file = sys.argv[1]
+    input_path_cluster = PROJECT_ROOT / "data" / "NewJSONFormatData" / cluster_file
 
 
-
-output_file = "kistiTEST.csv"
-if len(sys.argv) > 3:
-    output_file = sys.argv[3]
-output_path = PROJECT_ROOT /"data"/"TrainingData"/output_file
+    paper_file =   "kisti_Papers.json"   #"dblp_paper_full_final.json"
+    if len(sys.argv) > 2:
+        paper_file = sys.argv[2]
+    input_path_paper = PROJECT_ROOT /"data"/"NewJSONFormatData"/paper_file #Nur auf Helmholz Server(für meinen Laptop zu groß)
 
 
 
-transformJSONtoCSV(input_path_cluster,input_path_paper,output_path )
+    output_file = "kistiTEST.csv"
+    if len(sys.argv) > 3:
+        output_file = sys.argv[3]
+    output_path = PROJECT_ROOT /"data"/"TrainingData"/output_file
+
+
+
+    transformJSONtoCSV(input_path_cluster,input_path_paper,output_path )
 
 
 

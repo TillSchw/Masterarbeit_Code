@@ -25,7 +25,7 @@ def scale_csv_columns(scaler_path, csv_path, columns ): # ="scaler.pkl"
 
     joblib.dump(scaler, scaler_path)
 
-    return df #Veränder Datei erstmal nicht
+    return df #Verändert Datei erstmal nicht
 
 
 
@@ -50,23 +50,26 @@ def scale_csv_with_saved_scaler( scaler_path, input_csv_path, output_csv_path,  
 #Input für das Programm aus der Command Line:
 #Modus: 0 => erstelle Skalierer, 1 => Wende Skalierer an
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+
+
+if __name__ == "__main__":
+    PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
 
 
-if len(sys.argv) > 1:
-    modus = sys.argv[1]
+    if len(sys.argv) > 1:
+        modus = sys.argv[1]
 
-    scaler_path =  PROJECT_ROOT / "models" /"scaler_models" / sys.argv[2]
-    input_data_path = PROJECT_ROOT / "data" / "TrainingData" / sys.argv[3]
+        scaler_path =  PROJECT_ROOT / "models" /"scaler_models" / sys.argv[2]
+        input_data_path = PROJECT_ROOT / "data" / "TrainingData" / sys.argv[3]
 
-    if modus == "0":
-        columns = sys.argv[4:]
-        scale_csv_columns(scaler_path,input_data_path,columns)
-    elif modus == "1":
-        columns = sys.argv[5:]
-        output_data_path = PROJECT_ROOT / "data" / "TrainingData" / sys.argv[4]
-        scale_csv_with_saved_scaler(scaler_path,input_data_path,output_data_path,columns)
+        if modus == "0":
+            columns = sys.argv[4:]
+            scale_csv_columns(scaler_path,input_data_path,columns)
+        elif modus == "1":
+            columns = sys.argv[5:]
+            output_data_path = PROJECT_ROOT / "data" / "TrainingData" / sys.argv[4]
+            scale_csv_with_saved_scaler(scaler_path,input_data_path,output_data_path,columns)
 
 
 

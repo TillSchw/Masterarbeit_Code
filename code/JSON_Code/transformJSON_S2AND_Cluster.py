@@ -117,10 +117,12 @@ def transformCluster_ALT(inputfile_Cluster,inputfile_Signaturen,outputfile):
         json.dump(new_json, f, indent=4)
 
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
-data_path_input = PROJECT_ROOT /"data"/"OriginalData"/"kisti_signatures.json"
 
-data_path_output = PROJECT_ROOT /"data"/"NewJSONFormatData"/"kisti_Cluster.json"
+if __name__ == "__main__":
+    PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+    data_path_input = PROJECT_ROOT /"data"/"OriginalData"/"kisti_signatures.json"
 
-transformCluster(data_path_input,data_path_output)
+    data_path_output = PROJECT_ROOT /"data"/"NewJSONFormatData"/"kisti_Cluster.json"
+
+    transformCluster(data_path_input,data_path_output)
 

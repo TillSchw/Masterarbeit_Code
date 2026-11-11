@@ -19,3 +19,7 @@ if len(sys.argv) > 1:
 from datetime import datetime
 now = datetime.now()
 timestamp = now.strftime("%d_%m_%y-%H_%M")
+
+
+if __name__ == "__main__":
+    pass
