@@ -7,6 +7,7 @@ from code.Embeddings.create_embeddings import createEmbeddings
 from code.Embeddings.addEmbeddingSimilarity import addSimilarityOfEmbeddings
 from code.JSON_Code.createTestAndTrainData import partitionBlocks_2, create_Train_Validation_Test_Files
 from code.ML.scaleAttributs import scale_csv_columns, scale_csv_with_saved_scaler
+from code.JSON_Code.countUsedPapers import create_trimmed_papers
 import sys
 
 
@@ -48,11 +49,17 @@ paper_newFormat_file = PROJECT_ROOT /"data"/"NewJSONFormatData"/(basis_name+"_Pa
 S2AND_Papers_to_new_standard_with_Signatures(paper_input_file , signatures_byID_file,  paper_newFormat_file)
 
 
+#Trimming
+print("Entferne nicht genutzte Paper...")
+paper_newFormat_file_trim = PROJECT_ROOT /"data"/"NewJSONFormatData"/(basis_name+"_Papers_trim.json")
+
+create_trimmed_papers(paper_newFormat_file,cluster_newFormat_file, paper_newFormat_file_trim)
+
 
 #JSON_to_CSV =>Metriken
 print("CSV Datei wird erstellt...")
 fullMetrik_file = PROJECT_ROOT /"data"/"TrainingData"/"TrainingData_2"/(basis_name+"_all.csv")
-transformJSONtoCSV(cluster_newFormat_file, paper_newFormat_file, fullMetrik_file)
+transformJSONtoCSV(cluster_newFormat_file, paper_newFormat_file_trim, fullMetrik_file)
 
 
 #Embeddings hinzufügen
@@ -60,7 +67,7 @@ print("Embeddings hinzufügen...")
 embedding_file = embedding_path = PROJECT_ROOT / "data" / "Embeddings" / (basis_name+"_Embeddings.pkl")
 fullMetrik_file_with_embeddings = PROJECT_ROOT /"data"/"TrainingData"/"TrainingData_2"/(basis_name+"_all+embeddings.csv")
 
-createEmbeddings(paper_newFormat_file, embedding_file)
+createEmbeddings(paper_newFormat_file_trim, embedding_file)
 
 addSimilarityOfEmbeddings(fullMetrik_file, embedding_file,fullMetrik_file_with_embeddings )
 
