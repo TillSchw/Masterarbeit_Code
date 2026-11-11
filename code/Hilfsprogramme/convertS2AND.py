@@ -22,7 +22,15 @@ basis_name = "PubMed"#Der Name spezifieziert wie die späteren generierten Datei
 cluster_input_file = PROJECT_ROOT /"data"/"OriginalData"/"pubmed_clusters.json"
 signatures_input_file = PROJECT_ROOT /"data"/"OriginalData"/"pubmed_signatures.json"
 paper_input_file = PROJECT_ROOT /"data"/"OriginalData"/"pubmed_papers.json"
-if len(sys.argv) >= 5:
+
+if len(sys.argv) == 2:
+    basis_name = sys.argv[1]
+    basis_name_lowercase = basis_name.lower()
+    cluster_input_file = PROJECT_ROOT / "data" / "OriginalData" / (basis_name_lowercase+"_clusters.json")
+    signatures_input_file = PROJECT_ROOT / "data" / "OriginalData" /  (basis_name_lowercase+"_signatures.json")
+    paper_input_file = PROJECT_ROOT / "data" / "OriginalData" /(basis_name_lowercase+"_papers.json")
+
+elif len(sys.argv) >= 5:
     basis_name = sys.argv[1]
     cluster_input_file = PROJECT_ROOT /"data"/"OriginalData"/sys.argv[2]
     signatures_input_file = PROJECT_ROOT /"data"/"OriginalData"/sys.argv[3]
