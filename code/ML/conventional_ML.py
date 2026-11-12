@@ -64,6 +64,12 @@ def trainModell_RandomForrest(name, train_file, test_file):
     print(classification_report(y_test, y_pred))
 
     report = classification_report(y_test, y_pred, output_dict=True)
+    for class_label in report:
+        if class_label not in ["accuracy", "macro avg", "weighted avg"]:
+            print(f"Accuracy Klasse {class_label}: {report[class_label]['recall']:.4f}")
+
+
+
     report_name = name+"_"+timestamp+"_report.json"
     with open(PROJECT_ROOT/"reports+configs"/"reports"/report_name, "w") as f:
         json.dump(report, f, indent=4)

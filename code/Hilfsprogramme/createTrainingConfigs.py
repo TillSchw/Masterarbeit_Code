@@ -66,9 +66,9 @@ def createTrainingConfigs(config_model: Path, output_dir: Path, datasets: list):
 
         # XYZ durch den jeweiligen Dataset-Namen ersetzen
         new_config["config_name"] = f"config_{dataset}_mediumNN"
-        new_config["path_trainData"] = f"data/TrainingData/{dataset.lower()}_TRAIN_scaled.csv"
-        new_config["path_validationData"] = f"data/TrainingData/{dataset.lower()}_VAL_scaled.csv"
-        new_config["path_testData"] = f"data/TrainingData/{dataset.lower()}_TEST_scaled.csv"
+        new_config["path_trainData"] = f"data/TrainingData/{dataset}_TRAIN_scaled.csv"
+        new_config["path_validationData"] = f"data/TrainingData/{dataset}_VAL_scaled.csv"
+        new_config["path_testData"] = f"data/TrainingData/{dataset}_TEST_scaled.csv"
 
         # Neue Datei speichern
         output_file = output_dir / f"{config_model.stem}_{dataset}.json"
