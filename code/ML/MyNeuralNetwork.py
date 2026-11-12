@@ -81,6 +81,14 @@ def train(dataloader, model, loss_fn, optimizer):
 
     size = len(dataloader.dataset)
     model.train()
+
+    # Zähler für Klassen
+    correct_class_0 = 0
+    correct_class_1 = 0
+    total_class_0 = 0
+    total_class_1 = 0
+
+
     for batch, (X, y, idx) in enumerate(dataloader):
         X, y = X.to(device), y.to(device).float()
 
@@ -97,9 +105,33 @@ def train(dataloader, model, loss_fn, optimizer):
         optimizer.step()
         optimizer.zero_grad()
 
+        # Accuracy berechnen
+        predicted = (pred >= 0).float()
+
+        correct_class_0 += ((predicted == 0) & (y == 0)).sum().item()
+        correct_class_1 += ((predicted == 1) & (y == 1)).sum().item()
+
+        total_class_0 += (y == 0).sum().item()
+        total_class_1 += (y == 1).sum().item()
+
+
         if batch % 100 == 0:
             loss, current = loss.item(), (batch + 1) * len(X)
             print(f"loss: {loss:>7f}  [{current:>5d}/{size:>5d}]")
+
+    # Accuracy für beide Klassen
+    acc_class_0 = 100 * correct_class_0 / total_class_0 if total_class_0 > 0 else 0
+    acc_class_1 = 100 * correct_class_1 / total_class_1 if total_class_1 > 0 else 0
+    avg_acc = (acc_class_0 + acc_class_1) / 2
+
+
+    print(f"Average Accuracy (Balanced): {avg_acc * 100:.2f}%")
+    print(f"\nAccuracy Klasse 0: {acc_class_0:.2f}% ({correct_class_0}/{total_class_0})")
+    print(f"Accuracy Klasse 1: {acc_class_1:.2f}% ({correct_class_1}/{total_class_1})")
+
+
+
+
 
 
 def test(dataloader, model, loss_fn):
