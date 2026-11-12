@@ -96,8 +96,8 @@ print(model)
 
 
 loss_fn = nn.BCEWithLogitsLoss() #Binäre Klassifikation/ Ist True oder False
-optimizer = torch.optim.Adam(model.parameters(),lr=3e-3)   #lr=1e-3)
-
+#optimizer = torch.optim.Adam(model.parameters(),lr=3e-3)   #lr=1e-3)
+optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)  #weight_decay=1e-4 )
 
 epochs = config_data["number_epochs"]
 
@@ -108,7 +108,7 @@ for t in range(epochs):
     train(train_dataloader, model, loss_fn, optimizer)
     #testResult = test(test_dataloader, model, loss_fn)
     testResult_val = test_more_metrics(val_dataloader, model, loss_fn)
-    testResult_test = test_more_metrics(test_dataloader, model, loss_fn)
+    testResult_test = test_more_metrics(test_dataloader, model, loss_fn, False)
 
     filenameModel = PROJECT_ROOT/"models"/str( config_data["config_name"] +"_"+ timestamp+"/"+ config_data["config_name"]+"_epoch_"+str(t+1)+".pth")
     saveModelCheckpoint(model,filenameModel , t, optimizer, loss_fn)
