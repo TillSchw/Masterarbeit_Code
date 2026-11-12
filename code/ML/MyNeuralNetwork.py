@@ -2,6 +2,7 @@
 
 import torch
 import torch.nn as nn
+from sklearn.metrics import roc_auc_score
 
 class Model(nn.Module):
     def __init__(self, input_dim, description = None):
@@ -126,7 +127,7 @@ def train(dataloader, model, loss_fn, optimizer):
 
 
     print(f"Average Accuracy (Balanced): {avg_acc * 100:.2f}%")
-    print(f"\nAccuracy Klasse 0: {acc_class_0:.2f}% ({correct_class_0}/{total_class_0})")
+    print(f"Accuracy Klasse 0: {acc_class_0:.2f}% ({correct_class_0}/{total_class_0})")
     print(f"Accuracy Klasse 1: {acc_class_1:.2f}% ({correct_class_1}/{total_class_1})")
 
 
@@ -183,6 +184,12 @@ def test_more_metrics(dataloader, model, loss_fn, isVal_Dataset = True):
     # Confusion Matrix Counter
     TP, TN, FP, FN = 0, 0, 0, 0
 
+    # AUROC: Collect predictions and ground truth
+    all_probs = []
+    all_targets = []
+
+
+
     with torch.no_grad():
         for X, y, idx in dataloader:
             X = X.to(device)
@@ -194,6 +201,10 @@ def test_more_metrics(dataloader, model, loss_fn, isVal_Dataset = True):
 
             probs = torch.sigmoid(logits)
             preds = (probs > 0.5).float()
+
+            # Collect data for AUROC
+            all_probs.extend(probs.cpu().numpy())
+            all_targets.extend(y.cpu().numpy())
 
             # Confusion Matrix
             TP += ((preds == 1) & (y == 1)).sum().item()
@@ -234,6 +245,12 @@ def test_more_metrics(dataloader, model, loss_fn, isVal_Dataset = True):
     # Balanced Accuracy
     balanced_accuracy = (recall_0 + recall_1) / 2
 
+    # AUROC
+    if len(set(all_targets)) == 2:
+        auroc = roc_auc_score(all_targets, all_probs)
+    else:
+        auroc = float("nan")
+
     if isVal_Dataset == True: #Beim Training werden nur Resultate vom Validation Set angezeigt
         # #Daten werden auch vom Test-Set erhoben um im Nachgang die Effektivität von early Stoppage einfacher/direkt bestimmen zu können
         print(
@@ -242,6 +259,7 @@ def test_more_metrics(dataloader, model, loss_fn, isVal_Dataset = True):
             f" Accuracy Class 0: {100 * accuracy_class_0:.2f}%\n"
             f" Accuracy Class 1: {100 * accuracy_class_1:.2f}%\n"
             f" Balanced Accuracy: {100 * balanced_accuracy:.2f}%\n"
+            f" AUROC: {auroc:.4f}\n"
             f" Avg Loss: {test_loss:.6f}\n"
         )
 
@@ -256,6 +274,7 @@ def test_more_metrics(dataloader, model, loss_fn, isVal_Dataset = True):
         "F1_Class_0": f1_0,
         "F1_Class_1": f1_1,
         "Balanced_Accuracy": 100 * balanced_accuracy,
+        "AUROC": auroc,
         "Avg_loss": test_loss,
         "TP": TP,
         "TN": TN,
