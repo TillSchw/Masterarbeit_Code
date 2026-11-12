@@ -5,7 +5,7 @@ from pathlib import Path
 import pandas as pd
 import numpy as np
 from sklearn.metrics.pairwise import cosine_similarity
-
+from tqdm import tqdm
 import sys
 
 
@@ -32,7 +32,12 @@ def addSimilarityOfEmbeddings(csv_path,embeddings_path, csv_output_file):
 
     similarities = []
 
-    for pid1, pid2 in zip(df["paperID_1"], df["paperID_2"]):
+    #for pid1, pid2 in zip(df["paperID_1"], df["paperID_2"]):
+    for pid1, pid2 in tqdm(
+            zip(df["paperID_1"], df["paperID_2"]),
+            total=len(df),
+            desc="Berechne SPECTER Similarities"
+    ):
         emb1 = embeddings.get(str(pid1))
         emb2 = embeddings.get(str(pid2))
 

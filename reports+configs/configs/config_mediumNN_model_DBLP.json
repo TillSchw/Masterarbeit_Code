@@ -1,0 +1,47 @@
+{
+    "config_name": "config_DBLP_mediumNN",
+    "path_trainData": "data/TrainingData/fullDBLPData_TRAIN_Full_balanced_scaled_embeddings.csv",
+    "path_validationData": "data/TrainingData/fullDBLPData_VAL_Full_scaled_embeddings.csv",
+    "path_testData": "data/TrainingData/fullDBLPData_TEST_Full_scaled_embeddings.csv",
+    "number_epochs": 25,
+    "specifies_structure": true,
+    "structure_description": [
+        {
+            "layerType": "Linear",
+            "inputDim": -1,
+            "outputDim": 32
+        },
+        {
+            "layerType": "ReLU"
+        },
+        {
+            "layerType": "Linear",
+            "inputDim": 32,
+            "outputDim": 32
+        },
+        {
+            "layerType": "ReLU"
+        },
+        {
+            "layerType": "Linear",
+            "inputDim": 32,
+            "outputDim": 16
+        },
+        {
+            "layerType": "ReLU"
+        },
+        {
+            "layerType": "Linear",
+            "inputDim": 16,
+            "outputDim": 8
+        },
+        {
+            "layerType": "ReLU"
+        },
+        {
+            "layerType": "Linear",
+            "inputDim": 8,
+            "outputDim": 1
+        }
+    ]
+}

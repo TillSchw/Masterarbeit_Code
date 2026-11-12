@@ -105,4 +105,5 @@ if __name__ == "__main__":
         data_path = PROJECT_ROOT / "data" / "NewJSONFormatData" / sys.argv[1]
         embedding_path = PROJECT_ROOT / "data" / "Embeddings" / sys.argv[2]
 
+
     createEmbeddings(data_path, embedding_path)
