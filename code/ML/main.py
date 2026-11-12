@@ -6,6 +6,7 @@ from torch import nn
 from MyNeuralNetwork import Model
 from MyNeuralNetwork import train
 from MyNeuralNetwork import test
+from MyNeuralNetwork import test_more_metrics
 from MyNeuralNetwork import saveModelCheckpoint
 
 from CSVDataSet import CSVDataset
@@ -64,13 +65,16 @@ Path(PROJECT_ROOT/"models"/str( config_data["config_name"] +"_"+ timestamp)).mkd
 
 
 train_dataset  = CSVDataset(PROJECT_ROOT / config_data["path_trainData"])#"data/kisti_full_TRAIN.csv")
-test_dataset = CSVDataset(PROJECT_ROOT / config_data["path_validationData"])#"data/kisti_full_VALIDATION.csv")
+val_dataset = CSVDataset(PROJECT_ROOT / config_data["path_validationData"])
+test_dataset = CSVDataset(PROJECT_ROOT / config_data["path_testData"])#"data/kisti_full_VALIDATION.csv")
+
 
 train_dataloader = DataLoader(train_dataset, batch_size=32, shuffle=True)
+val_dataloader = DataLoader(val_dataset, batch_size=32)
 test_dataloader = DataLoader(test_dataset, batch_size=32)
 
 
-for X, y, idx in test_dataloader:
+for X, y, idx in val_dataloader:
     print(f"Shape of X [N, C, H, W]: {X.shape}")
     print(f"Shape of y: {y.shape} {y.dtype}")
     break
@@ -102,14 +106,17 @@ config_data["trained_models_performance"] =  {}
 for t in range(epochs):
     print(f"Epoch {t+1}\n-------------------------------")
     train(train_dataloader, model, loss_fn, optimizer)
-    testResult = test(test_dataloader, model, loss_fn)
+    #testResult = test(test_dataloader, model, loss_fn)
+    testResult_val = test_more_metrics(val_dataloader, model, loss_fn)
+    testResult_test = test_more_metrics(test_dataloader, model, loss_fn)
 
     filenameModel = PROJECT_ROOT/"models"/str( config_data["config_name"] +"_"+ timestamp+"/"+ config_data["config_name"]+"_epoch_"+str(t+1)+".pth")
     saveModelCheckpoint(model,filenameModel , t, optimizer, loss_fn)
 
     config_data["trained_models_performance"][t] = {
         "epoch":t,
-        "results":testResult,
+        "results":testResult_val,
+        "results_testDataset": testResult_test,
     }
 
 

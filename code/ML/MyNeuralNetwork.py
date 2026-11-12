@@ -137,6 +137,101 @@ def test(dataloader, model, loss_fn):
 
     return {"Accuracy":  (100*correct) , "Avg_loss": test_loss}
 
+def test_more_metrics(dataloader, model, loss_fn, isVal_Dataset = True):
+    device = (
+        torch.accelerator.current_accelerator().type
+        if torch.accelerator.is_available()
+        else "cpu"
+    )
+
+    model.eval()
+
+    test_loss = 0.0
+
+    # Confusion Matrix Counter
+    TP, TN, FP, FN = 0, 0, 0, 0
+
+    with torch.no_grad():
+        for X, y, idx in dataloader:
+            X = X.to(device)
+            y = y.to(device).float()
+
+            logits = model(X).squeeze(-1)
+
+            test_loss += loss_fn(logits, y).item()
+
+            probs = torch.sigmoid(logits)
+            preds = (probs > 0.5).float()
+
+            # Confusion Matrix
+            TP += ((preds == 1) & (y == 1)).sum().item()
+            TN += ((preds == 0) & (y == 0)).sum().item()
+            FP += ((preds == 1) & (y == 0)).sum().item()
+            FN += ((preds == 0) & (y == 1)).sum().item()
+
+    # Average Loss
+    test_loss /= len(dataloader)
+
+    # Accuracy
+    total = TP + TN + FP + FN
+    accuracy = (TP + TN) / total if total > 0 else 0.0
+
+    # Class-specific metrics
+    accuracy_class_0 = TN / (TN + FP) if (TN + FP) > 0 else 0.0
+    accuracy_class_1 = TP / (TP + FN) if (TP + FN) > 0 else 0.0
+
+    # Precision
+    precision_0 = TN / (TN + FN) if (TN + FN) > 0 else 0.0
+    precision_1 = TP / (TP + FP) if (TP + FP) > 0 else 0.0
+
+    # Recall
+    recall_0 = accuracy_class_0
+    recall_1 = accuracy_class_1
+
+    # F1 Score
+    f1_0 = (
+        2 * precision_0 * recall_0 / (precision_0 + recall_0)
+        if (precision_0 + recall_0) > 0 else 0.0
+    )
+
+    f1_1 = (
+        2 * precision_1 * recall_1 / (precision_1 + recall_1)
+        if (precision_1 + recall_1) > 0 else 0.0
+    )
+
+    # Balanced Accuracy
+    balanced_accuracy = (recall_0 + recall_1) / 2
+
+    if isVal_Dataset == True: #Beim Training werden nur Resultate vom Validation Set angezeigt
+        # #Daten werden auch vom Test-Set erhoben um im Nachgang die Effektivität von early Stoppage einfacher/direkt bestimmen zu können
+        print(
+            f"Test Error:\n"
+            f" Accuracy: {100 * accuracy:.2f}%\n"
+            f" Accuracy Class 0: {100 * accuracy_class_0:.2f}%\n"
+            f" Accuracy Class 1: {100 * accuracy_class_1:.2f}%\n"
+            f" Balanced Accuracy: {100 * balanced_accuracy:.2f}%\n"
+            f" Avg Loss: {test_loss:.6f}\n"
+        )
+
+    return {
+        "Accuracy": 100 * accuracy,
+        "Accuracy_Class_0": 100 * accuracy_class_0,
+        "Accuracy_Class_1": 100 * accuracy_class_1,
+        "Precision_Class_0": precision_0,
+        "Precision_Class_1": precision_1,
+        "Recall_Class_0": recall_0,
+        "Recall_Class_1": recall_1,
+        "F1_Class_0": f1_0,
+        "F1_Class_1": f1_1,
+        "Balanced_Accuracy": 100 * balanced_accuracy,
+        "Avg_loss": test_loss,
+        "TP": TP,
+        "TN": TN,
+        "FP": FP,
+        "FN": FN
+    }
+
+
 
 def saveModelCheckpoint(model, filename, epoch, optimizer,loss_fn):
     torch.save({

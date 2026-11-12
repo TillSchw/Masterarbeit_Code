@@ -3,8 +3,9 @@
     "path_trainData" : "data/TrainingData/kistiFULL_train.csv",
     "path_validationData" : "data/TrainingData/kistiFULL_val.csv",
     "path_testData" : "data/TrainingData/kistiFULL_test.csv",
-    "specifies_structure": true,
     "number_epochs": 25,
+    "specifies_structure": true,
+
 
 
     "structure_description": [
