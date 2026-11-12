@@ -90,4 +90,4 @@ if __name__ == "__main__":
         train_file = PROJECT_ROOT / "data" / "TrainingData" / sys.argv[2]
         test_file = PROJECT_ROOT / "data" / "TrainingData" / sys.argv[3]
 
-        trainModell(name,train_file,test_file)
+        trainModell_RandomForrest(name,train_file,test_file)
