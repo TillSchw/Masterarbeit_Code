@@ -102,9 +102,26 @@ if __name__ == "__main__":
     if len(sys.argv) >= 3:
         inputFile = PROJECT_ROOT / "data" / "TrainingData" / sys.argv[1]
         outputfile = PROJECT_ROOT / "data" / "TrainingData" / sys.argv[2]
-        if len(sys.argv) >= 5:
-            balance_csv(inputFile,outputfile,frac=float(sys.argv[3]),label_ratio= float(sys.argv[4]))
+        if len(sys.argv) >= 6:
+            balance_csv(inputFile,outputfile,frac=float(sys.argv[3]),label_ratio= {
+                0: float(sys.argv[4]),
+                1: float((sys.argv[5]))
+            } ) #
         elif len(sys.argv) >= 4:
             balance_csv(inputFile,outputfile,frac=float(sys.argv[3]))
         else:
             balance_csv(inputFile, outputfile)
+
+
+
+        """python
+balance_csv(
+    input_file="training_data.csv",
+    output_file="training_data_balanced.csv",
+    frac=0.2,
+    label_ratio={
+        0: 0.7,
+        1: 0.3
+    },
+    seed=42
+)"""
