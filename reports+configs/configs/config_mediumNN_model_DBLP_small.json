@@ -1,8 +1,8 @@
 {
-    "config_name": "config_DBLP_mediumNN",
+    "config_name": "config_DBLP_s_mediumNN",
     "path_trainData": "data/TrainingData/fullDBLPData_TRAIN_SMALL_balanced_scaled_embeddings.csv",
-    "path_validationData": "data/TrainingData/fullDBLPData_VAL_Full_scaled_embeddings.csv",
-    "path_testData": "data/TrainingData/fullDBLPData_TEST_Full_scaled_embeddings.csv",
+    "path_validationData": "data/TrainingData/fullDBLPData_VAL_SMALL_scaled_embeddings.csv",
+    "path_testData": "data/TrainingData/fullDBLPData_TEST_SMALL_scaled_embeddings.csv",
     "number_epochs": 25,
     "specifies_structure": true,
     "structure_description": [
