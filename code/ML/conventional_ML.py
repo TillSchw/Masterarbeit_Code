@@ -45,9 +45,18 @@ def trainModell_RandomForrest(name, train_file, test_file):
     print("Test size:", X_test.shape)
 
     # 4. Create Random Forest model
-    model = RandomForestClassifier(
+    """model = RandomForestClassifier(
         n_estimators=100,   # number of trees
         random_state=42
+    )""" # Wird EXTREM Groß
+
+    model = RandomForestClassifier(
+        n_estimators=100,
+        max_depth=20,
+        min_samples_leaf=5,
+        max_leaf_nodes=500,
+        random_state=42,
+        n_jobs=-1
     )
 
     # 5. Train model
@@ -88,7 +97,7 @@ def trainModell_RandomForrest(name, train_file, test_file):
     # AUC-ROC
     auc_roc = roc_auc_score(y_test, y_pred_prob_class1)
     print(f"AUC-ROC: {auc_roc:.4f}")
-     
+
 
 
 
