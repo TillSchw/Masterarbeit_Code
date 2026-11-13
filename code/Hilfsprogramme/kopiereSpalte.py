@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 
-def kopiereSpalte(file1, file2):
+def kopiereSpalte(file1, file2, file3):
 
 
     # Dateien laden
@@ -47,11 +47,11 @@ def kopiereSpalte(file1, file2):
     df2 = df2.drop(columns=["_merge"])
 
     # Ergebnis speichern
-    df2.to_csv(file2, index=False)
+    df2.to_csv(file3, index=False)
 
 
 if __name__ == "__main__":
     PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
     file1 = PROJECT_ROOT / "data" / "TrainingData" / sys.argv[1]
     file2 = PROJECT_ROOT / "data" / "TrainingData" / sys.argv[2]
-
+    kopiereSpalte(file1,file2,file2)
