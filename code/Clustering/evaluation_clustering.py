@@ -92,11 +92,11 @@ def evaluate_Clustering_file(cluster_file, output_file, single = True, pool = Fa
 
         results["Gesamt-Metriken"]["Pool"]=evaluateClustering_block(pool_true_clusters, pool_pred_clusters, metriken)
 
-    print(results)
+    #print(results)
 
     with open(output_file, "w") as file: #Speichern der Evaluation des Clusterings
         json.dump(results, file, indent=4)
-
+    return results
 
 
 

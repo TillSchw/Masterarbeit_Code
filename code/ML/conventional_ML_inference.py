@@ -2,7 +2,7 @@
 from pathlib import Path
 import joblib
 import pandas as pd
-from sympy import true, false
+
 
 from constants import METADATA_COLUMNS
 
@@ -11,7 +11,7 @@ from sklearn.metrics import classification_report, confusion_matrix
 
 
 
-def conventional_ML_inference(model_file, input_file, output_file, print_evaluation=false):
+def conventional_ML_inference(model_file, input_file, output_file, print_evaluation=False):
 
     model = joblib.load(model_file)
 
@@ -19,12 +19,13 @@ def conventional_ML_inference(model_file, input_file, output_file, print_evaluat
 
 
 
-    metadata = df[METADATA_COLUMNS].copy()
+    metadata = df[METADATA_COLUMNS+["position_1","position_2"]].copy()
 
     X = df.drop(columns=METADATA_COLUMNS)
     y_true = df["label"]
 
-    y_pred = model.predict(X)
+    #y_pred = model.predict(X)
+    y_pred = model.predict_proba(X)[:, 1]
 
     results = metadata.copy()
     results["label"] = y_true
