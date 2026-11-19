@@ -4,10 +4,11 @@
     "path_validationData" : "data/TrainingData/kistiFULL_val.csv",
     "path_testData" : "data/TrainingData/kistiFULL_test.csv",
     "number_epochs": 25,
+
+    
+
+
     "specifies_structure": true,
-
-
-
     "structure_description": [
         {"layerType" :  "Linear", "inputDim": -1, "outputDim":32 },
         {"layerType": "ReLU"},

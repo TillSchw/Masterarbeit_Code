@@ -1,0 +1,31 @@
+{
+    "config_name": "Beispiel_Konfiguration",
+    "path_trainData" : "data/TrainingData/Beispiel_train.csv",
+    "path_validationData" : "data/TrainingData/Beispiel_val.csv",
+    "uses_TestData": false,
+    "path_testData" : "data/TrainingData/Beispiel_test.csv",
+
+    "learning_rate": 1e-3,
+    "number_epochs": 25,
+
+    "earlyStopping_active": false,
+    "earlyStopping_numberEpochs": 5,
+    "earlyStopping_metric" : "Accuracy",
+    "save_after_every_Epoch": false,
+
+    "specifies_structure": true,
+    "structure_description": [
+        {"layerType" :  "Linear", "inputDim": -1, "outputDim":32 },
+        {"layerType": "ReLU"},
+        {"layerType" :  "Linear", "inputDim": 32, "outputDim":32 },
+        {"layerType": "ReLU"},
+        {"layerType" :  "Linear", "inputDim": 32, "outputDim":16 },
+        {"layerType": "ReLU"},
+        {"layerType" :  "Linear", "inputDim": 16, "outputDim":8 },
+        {"layerType": "ReLU"},
+        {"layerType" :  "Linear", "inputDim": 8, "outputDim":1 } 
+
+    ]
+
+
+}

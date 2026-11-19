@@ -4,7 +4,7 @@ import numpy as np
 from torch.utils.data import DataLoader, Dataset
 import torch.utils
 
-from sklearn.preprocessing import StandardScaler
+torch.utils.data.Dataset
 
 
 
@@ -29,7 +29,7 @@ class CSVDataset(Dataset):
         df = df.replace({True: 1, False: 0})
         X_temp = df.values
 
-        X_temp = StandardScaler().fit_transform(X_temp)
+        #X_temp = StandardScaler().fit_transform(X_temp)
         self.X = torch.tensor(X_temp, dtype=torch.float32)
         self.y = torch.tensor(y_temp, dtype=torch.float32)
 
