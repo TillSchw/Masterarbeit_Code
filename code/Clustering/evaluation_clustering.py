@@ -18,7 +18,7 @@ class Metric(Enum):
 
 
 def evaluate_Clustering_file(cluster_file, output_file, single = True, pool = False,
-                             metriken = {Metric.ACP, Metric.AAP, Metric.K, Metric.bFa} ):
+                             metriken = {Metric.ACP, Metric.AAP, Metric.K, Metric.bFa} , create_report = False ):
 
     #Single = Einzelne Blöcke
     #Weighted: Metriken der  Blöcke werden nach Anzahl der Records gewichtet (Ergebniss sollte identisch zu pool sein, aber weniger Rechenaufwand)
@@ -45,6 +45,8 @@ def evaluate_Clustering_file(cluster_file, output_file, single = True, pool = Fa
         average_aap = 0
 
 
+        confusionMatrix = {"TP":0,"FP":0,"TN":0,"FN":0}
+
 
         count_records = 0
         results["Block-Level Metriken"] = {}
@@ -53,6 +55,26 @@ def evaluate_Clustering_file(cluster_file, output_file, single = True, pool = Fa
             block_metrics = evaluateClustering_block(cluster_data[block]["True Clusters"], cluster_data[block]["Predicted Clusters"],metriken)
             results["Block-Level Metriken"][block] = block_metrics
             count_records+= block_metrics["Number of Records"]
+
+
+
+
+            #Zur Erkennung unreiner Profile
+            if block_metrics["Number of True Clusters"]>=2:
+                #Positives Beispiel (Positiv = unneines Cluster)
+                if block_metrics["Number of Predicted Clusters"]>=2:
+                    confusionMatrix["TP"]+=1
+                else:
+                    confusionMatrix["FN"]+=1
+
+            elif block_metrics["Number of True Clusters"] == 1:
+                if block_metrics["Number of Predicted Clusters"]==1:
+                    confusionMatrix["TN"]+=1
+                elif block_metrics["Number of Predicted Clusters"]>=2:
+                    confusionMatrix["FP"]+=1
+
+
+
 
             if Metric.ACP in metriken:
                 average_acp+= block_metrics["ACP"]
@@ -63,6 +85,9 @@ def evaluate_Clustering_file(cluster_file, output_file, single = True, pool = Fa
                 average_aap+= block_metrics["AAP"]
                 weighted_aap += block_metrics["Number of Records"] * block_metrics["AAP"]
 
+
+
+
         if Metric.ACP in metriken:
             results["Gesamt-Metriken"]["Average_ACP"] = average_acp/ len(cluster_data.keys())
             results["Gesamt-Metriken"]["Weighted_ACP"] = weighted_acp/ count_records
@@ -70,6 +95,10 @@ def evaluate_Clustering_file(cluster_file, output_file, single = True, pool = Fa
         if Metric.AAP in metriken:
             results["Gesamt-Metriken"]["Average_AAP"] = average_aap / len(cluster_data.keys())
             results["Gesamt-Metriken"]["Weighted_AAP"] = weighted_aap/ count_records
+
+        results["Gesamt-Metriken"]["Konfusions-Matrix-unreine-Profil-Erkennung"] = confusionMatrix
+
+
 
 
 
@@ -93,9 +122,12 @@ def evaluate_Clustering_file(cluster_file, output_file, single = True, pool = Fa
         results["Gesamt-Metriken"]["Pool"]=evaluateClustering_block(pool_true_clusters, pool_pred_clusters, metriken)
 
     #print(results)
+    if create_report:
+        print("Create Report and save it in: ", output_file)
 
-    with open(output_file, "w") as file: #Speichern der Evaluation des Clusterings
-        json.dump(results, file, indent=4)
+        with open(output_file, "w") as file: #Speichern der Evaluation des Clusterings
+            json.dump(results, file, indent=4)
+
     return results
 
 

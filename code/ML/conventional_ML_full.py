@@ -40,10 +40,17 @@ def conventionall_ML_full(name, train_file, test_file, new_model=None):
 
 if __name__ == "__main__":
     PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
-    model_file = PROJECT_ROOT / "models" / "RF_zbMATH.pkl"
-    train_file = PROJECT_ROOT / "data" / "TrainingData" / "zbMATH_TRAIN.csv"
 
-    test_file = PROJECT_ROOT / "data" / "TrainingData" / "zbMATH_VAL.csv"
-    report_file = PROJECT_ROOT / "reports+configs" / "reports" / "RF_zbMATH_VAL.json"
+    basis_name = "DBLP"
+    model_file = PROJECT_ROOT / "models" / str("RF_"+basis_name+".pkl")
+    """train_file = PROJECT_ROOT / "data" / "TrainingData" / str(basis_name+"_TRAIN.csv")
 
-    conventionall_ML_full("zbMath-1911",train_file, test_file )
+    test_file = PROJECT_ROOT / "data" / "TrainingData" / str(basis_name+"_TEST.csv")"""
+    report_file = PROJECT_ROOT / "reports+configs" / "reports" / str("RF_"+basis_name+"_test.json")
+    train_file = PROJECT_ROOT / "data" / "TrainingData" /  "fullDBLPData_TRAIN_SMALL_balanced_scaled_embeddings.csv"
+    test_file = PROJECT_ROOT / "data" / "TrainingData" / "fullDBLPData_TEST_SMALL_scaled_embeddings.csv"
+    """train_file =  PROJECT_ROOT / "data" / "TrainingData" / "PubMed_TRAIN.csv"
+    test_file = PROJECT_ROOT / "data" / "TrainingData" / "PubMed_TEST.csv"
+    """
+
+    conventionall_ML_full("DBLP_RF",train_file, test_file )

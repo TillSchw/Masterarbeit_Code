@@ -66,8 +66,8 @@ def createDistMatrix(input_file,output_file):
 
 
     example_block = list(distance_matrices.keys())[0]
-    print(distance_matrices[example_block]["records"])
-    print(distance_matrices[example_block]["matrix"])
+    #print(distance_matrices[example_block]["records"])
+    #print(distance_matrices[example_block]["matrix"])
 
 
 

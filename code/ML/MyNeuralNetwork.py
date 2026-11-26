@@ -129,7 +129,7 @@ def train(dataloader, model, loss_fn, optimizer):
     print(f"Average Accuracy (Balanced): {avg_acc:.2f}%")
     print(f"Accuracy Klasse 0: {acc_class_0:.2f}% ({correct_class_0}/{total_class_0})")
     print(f"Accuracy Klasse 1: {acc_class_1:.2f}% ({correct_class_1}/{total_class_1})")
-
+    
 
 
 

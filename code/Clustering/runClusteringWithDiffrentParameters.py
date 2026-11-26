@@ -11,9 +11,10 @@ def run_clustering_diffrent_t_parameter(name, prediction_file, cluster_gt_file):
 
 
     results = {}
-    for t in range(0,100,5):
+    for t in range(0,100,10):
         name_run = name+"_t_"+str(t/100)
-        result = clusteringStart2Finish(name_run,prediction_file,cluster_gt_file,t=t/100)
+        result = clusteringStart2Finish(name_run,prediction_file,cluster_gt_file,t=t/100, create_report=True)
+        print(t/100)
         results[t]=result
 
     #Gesamt-Report berechnen
@@ -32,8 +33,8 @@ def run_clustering_diffrent_t_parameter(name, prediction_file, cluster_gt_file):
 
 
 if __name__ == "__main__":
-    ground_truth_clusters_path = PROJECT_ROOT / "data" / "NewJSONFormatData" / "zbMATH_Clusters.json"
+    ground_truth_clusters_path = PROJECT_ROOT / "data" / "NewJSONFormatData" / "dblp_cluster_full_final.json"
 
-    distMatrices_file = PROJECT_ROOT / "data" / "DistanzMatrizen" / "zbMath-1911_distMatrices.pkl"
+    distMatrices_file = PROJECT_ROOT / "data" / "DistanzMatrizen" / "DBLP_NN_distMatrices.pkl"
 
-    run_clustering_diffrent_t_parameter("test1911", distMatrices_file, ground_truth_clusters_path)
+    run_clustering_diffrent_t_parameter("DBLP_diffrent_t_Values_10", distMatrices_file, ground_truth_clusters_path)

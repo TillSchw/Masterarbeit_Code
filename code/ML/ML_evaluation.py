@@ -72,3 +72,36 @@ def calculateMetrics(y_true, y_pred, threshold=0.5):
     )
     return metrics
 
+
+
+def calculateMetrics_NN(y_true, y_pred, threshold=0.5):
+    y_true = np.asarray(y_true).ravel()
+    y_pred = np.asarray(y_pred)
+
+    # Extract positive class probabilities
+    if y_pred.ndim == 2:
+        y_pred_scores = y_pred[:, 1]
+    else:
+        y_pred_scores = y_pred.ravel()
+
+    # Convert scores into binary predictions
+    y_pred_binary = (y_pred_scores >= threshold).astype(int)
+
+    # Ensure labels are binary integers
+    y_true = y_true.astype(int)
+
+    print("AUC:", roc_auc_score(y_true, y_pred_scores))
+
+    print("Inverted AUC:",  roc_auc_score(y_true, 1 - y_pred_scores))
+
+
+
+    metrics = {
+        "Accuracy": accuracy_score(y_true, y_pred_binary),
+        "Precision": precision_score(y_true, y_pred_binary, zero_division=0),
+        "Recall": recall_score(y_true, y_pred_binary, zero_division=0),
+        "F1": f1_score(y_true, y_pred_binary, zero_division=0),
+        "AUC": roc_auc_score(y_true, y_pred_scores)
+    }
+
+    return metrics

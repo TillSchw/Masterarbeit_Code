@@ -7,7 +7,7 @@ from evaluation_clustering import evaluate_Clustering_file
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
-def clusteringStart2Finish(name, distMatrices_file, cluster_gt_file, t=0.5):
+def clusteringStart2Finish(name, distMatrices_file, cluster_gt_file, t=0.5, create_report = True):
 
 
 
@@ -23,22 +23,25 @@ def clusteringStart2Finish(name, distMatrices_file, cluster_gt_file, t=0.5):
     print("Führe hieraschiches Clustering durch")
     cluster_file = PROJECT_ROOT / "data" / "PredictedClusters" / str(name+"_clusters.json")
 
-    hierarchical_clustering_file(distMatrices_file, cluster_gt_file,cluster_file, t=t )
+    hierarchical_clustering_file(distMatrices_file, cluster_gt_file,cluster_file, t=t)
 
     # Clustering evaluieren
     print("Evaluiere Clustering...")
     report_file = PROJECT_ROOT / "reports+configs" / "reports_clustering" / str(name+"_report.json")
-    return evaluate_Clustering_file(cluster_file, report_file, single=True, pool=False)
+    return evaluate_Clustering_file(cluster_file, report_file, single=True, pool=False,create_report=create_report)
 
 if __name__ == "__main__":
 
     #distance_matrices_path = PROJECT_ROOT / "data" / "DistanzMatrizen" / "distance_matrices_3.pkl"
 
-    ground_truth_clusters_path = PROJECT_ROOT / "data" / "NewJSONFormatData" / "zbMATH_Clusters.json"
+    ground_truth_clusters_path = PROJECT_ROOT / "data" / "NewJSONFormatData" / "dblp_cluster_full_final.json"
 
     """prediction_file_name = "pred6_2007.csv"
     pred_file = PROJECT_ROOT / "data" / "PredictedSimilarities" / prediction_file_name"""
 
-    distMatrices_file = PROJECT_ROOT / "data" / "DistanzMatrizen" /  "zbMath-1911_distMatrices.pkl"
+    distMatrices_file = PROJECT_ROOT / "data" / "DistanzMatrizen" / "DBLP_NN_distMatrices.pkl"
 
-    clusteringStart2Finish("zbMath-1911",distMatrices_file,ground_truth_clusters_path  )
+    name = "DBLP_NN_confusionMatrix"
+
+
+    clusteringStart2Finish(name,distMatrices_file,ground_truth_clusters_path  )

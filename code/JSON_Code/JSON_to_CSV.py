@@ -4,7 +4,7 @@ from pathlib import Path
 
 
 from code.JSON_Code.Metriken import *
-
+from tqdm import tqdm
 """
 from Metriken import year_difference, affiliation_similarity_jaroWinkler, venue_similarity_jaroWinkler, \
     getCoAuthorDictList
@@ -129,7 +129,7 @@ def write_csv_header(outputfile):
 
 def transformJSONtoCSV(inputfile_cluster,inputfile_paper, outputfile):
 
-    with open(inputfile_cluster, 'r') as file1, open(inputfile_paper, 'r') as file2 :
+    with open(inputfile_cluster, 'r', encoding="utf-8") as file1, open(inputfile_paper, 'r', encoding="utf-8") as file2 :
         data_cluster = json.load(file1)
         data_paper = json.load(file2)
 
@@ -139,13 +139,15 @@ def transformJSONtoCSV(inputfile_cluster,inputfile_paper, outputfile):
 
     count = 0
     length = len(data_cluster)
-    for block in data_cluster:
+
+
+    for block in tqdm(data_cluster, desc="Erzeuge Metriken für Blöcke"):
 
 
 
-        count+=1
+        """count+=1
         if(count%100==0):
-            print("Block "+ str(count) +" von "+str(length))
+            print("Block "+ str(count) +" von "+str(length))"""
 
 
         block_value_list = []
