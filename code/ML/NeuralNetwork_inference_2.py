@@ -3,7 +3,7 @@
 
 #Erste Datei hat irgendeinen komischen Fehler bei der Zuordnung der Klassen
 #Einfacher es neu zu machen
-from CSVDataSet import CSVDataset
+from code.ML.CSVDataSet import CSVDataset
 from torch.utils.data import DataLoader
 from MyNeuralNetwork import Model
 import torch
