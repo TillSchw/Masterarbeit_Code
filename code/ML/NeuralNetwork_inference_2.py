@@ -5,15 +5,15 @@
 #Einfacher es neu zu machen
 from code.ML.CSVDataSet import CSVDataset
 from torch.utils.data import DataLoader
-from MyNeuralNetwork import Model
+
 import torch
 import pandas as pd
-from sklearn.metrics import roc_auc_score
+
 from code.Clustering.create_DistMatrix import createDistMatrix
 from pprint import pprint
-from ML_evaluation import *
+from code.ML.ML_evaluation import *
 from pathlib import Path
-from conventional_ML_training import saveReport
+from code.ML.conventional_ML_training import saveReport
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
