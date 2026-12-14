@@ -97,7 +97,7 @@ def write_block_value_list_to_csv(outputfile,block_value_list):
         writer.writerows(block_value_list)
 
 
-def write_csv_header(outputfile):
+def write_csv_header(outputfile, used_methods = used_methods):
 
     #Die ersten 7 Werte sind fest: Paper1 ID, Paper2 ID, Position 1, Position 2, Clusterkey 1, ClusterKey 2
     #Für Reihenfolge siehe attributeOrder
@@ -127,13 +127,13 @@ def write_csv_header(outputfile):
 
 
 
-def transformJSONtoCSV(inputfile_cluster,inputfile_paper, outputfile):
+def transformJSONtoCSV(inputfile_cluster,inputfile_paper, outputfile,used_methods=used_methods):
 
     with open(inputfile_cluster, 'r', encoding="utf-8") as file1, open(inputfile_paper, 'r', encoding="utf-8") as file2 :
         data_cluster = json.load(file1)
         data_paper = json.load(file2)
 
-    write_csv_header(outputfile)
+    write_csv_header(outputfile,used_methods)
 
     #Idee: Blockweise die CSV-Datei füllen
 

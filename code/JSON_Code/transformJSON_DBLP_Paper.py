@@ -67,11 +67,11 @@ def transformJSON_DBLP_Paper(inputfile,outputfile):
         json.dump(new_json, f, indent=4)
 
 
+if __name__ == "__main__":
+    PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+    input_path = PROJECT_ROOT /"data"/"OriginalData"/"publication_metadata.json"
+    output_path = PROJECT_ROOT /"data"/"NewJSONFormatData"/"dblp_paper_full_final.json"
+    #inputfile = "data/publication_metadata_full.json"
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
-input_path = PROJECT_ROOT /"data"/"OriginalData"/"publication_metadata.json"
-output_path = PROJECT_ROOT /"data"/"NewJSONFormatData"/"dblp_paper_full_final.json"
-#inputfile = "data/publication_metadata_full.json"
-
-#outputfile = "data/dblp_paper_full.json"
-transformJSON_DBLP_Paper(input_path,output_path)
+    #outputfile = "data/dblp_paper_full.json"
+    transformJSON_DBLP_Paper(input_path,output_path)

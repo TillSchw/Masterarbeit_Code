@@ -8,10 +8,10 @@ from constants import METADATA_COLUMNS
 
 from sklearn.metrics import classification_report, confusion_matrix
 
+from conventional_ML_training import trainModell,evaluateModell
 
 
-
-def conventional_ML_inference(model_file, input_file, output_file, print_evaluation=False):
+def conventional_ML_inference(model_file, input_file, output_file, print_evaluation=False, returnEvaluation = True):
 
     model = joblib.load(model_file)
 
@@ -24,6 +24,10 @@ def conventional_ML_inference(model_file, input_file, output_file, print_evaluat
     X = df.drop(columns=METADATA_COLUMNS)
     y_true = df["label"]
 
+
+
+
+
     #y_pred = model.predict(X)
     y_pred = model.predict_proba(X)[:, 1]
 
@@ -31,11 +35,16 @@ def conventional_ML_inference(model_file, input_file, output_file, print_evaluat
     results["label"] = y_true
     results["prediction"] = y_pred
 
+
     results.to_csv(output_file, index=False)
 
 
     if print_evaluation:
         printEvaluation(y_true,y_pred)
+
+    if returnEvaluation:
+        metrics = evaluateModell(model, input_file)
+        return metrics
 
 
 

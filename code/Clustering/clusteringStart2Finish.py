@@ -7,7 +7,7 @@ from evaluation_clustering import evaluate_Clustering_file
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
-def clusteringStart2Finish(name, distMatrices_file, cluster_gt_file, t=0.5, create_report = True):
+def clusteringStart2Finish(name, distMatrices_file, cluster_gt_file, t=0.5, create_report = True, pool = False):
 
 
 
@@ -28,20 +28,20 @@ def clusteringStart2Finish(name, distMatrices_file, cluster_gt_file, t=0.5, crea
     # Clustering evaluieren
     print("Evaluiere Clustering...")
     report_file = PROJECT_ROOT / "reports+configs" / "reports_clustering" / str(name+"_report.json")
-    return evaluate_Clustering_file(cluster_file, report_file, single=True, pool=False,create_report=create_report)
+    return evaluate_Clustering_file(cluster_file, report_file, single=True, pool=pool,create_report=create_report)
 
 if __name__ == "__main__":
 
     #distance_matrices_path = PROJECT_ROOT / "data" / "DistanzMatrizen" / "distance_matrices_3.pkl"
 
-    ground_truth_clusters_path = PROJECT_ROOT / "data" / "NewJSONFormatData" / "dblp_cluster_full_final.json"
-
+    #ground_truth_clusters_path = PROJECT_ROOT / "data" / "NewJSONFormatData" / "dblp_cluster_full_final.json"
+    ground_truth_clusters_path =  PROJECT_ROOT / "data" / "NewJSONFormatData" / "Arnetminer_Clusters.json"
     """prediction_file_name = "pred6_2007.csv"
     pred_file = PROJECT_ROOT / "data" / "PredictedSimilarities" / prediction_file_name"""
 
-    distMatrices_file = PROJECT_ROOT / "data" / "DistanzMatrizen" / "DBLP_NN_distMatrices.pkl"
+    distMatrices_file = PROJECT_ROOT / "data" / "DistanzMatrizen" / "RF_Matrizen" / "Arnetminer_test_DBLP_train_RF_distMatrices.pkl" #PROJECT_ROOT / "data" / "DistanzMatrizen" / "dblp_test_full_dblp_train.pkl"
 
-    name = "DBLP_NN_confusionMatrix"
+    name = "DBLP_FULL_Test_DBLP_train"
 
 
-    clusteringStart2Finish(name,distMatrices_file,ground_truth_clusters_path  )
+    clusteringStart2Finish(name,distMatrices_file,ground_truth_clusters_path, t=1  )

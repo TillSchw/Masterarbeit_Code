@@ -5,6 +5,8 @@ import pickle
 from pathlib import Path
 
 
+from tqdm.auto import tqdm
+
 
 
 def createDistMatrix(input_file,output_file):
@@ -17,8 +19,8 @@ def createDistMatrix(input_file,output_file):
     distance_matrices = {}
 
 
-    for block_id, block_df in df.groupby("Block"):
-
+    #for block_id, block_df in df.groupby("Block"):
+    for block_id, block_df in tqdm(df.groupby("Block"), total=df["Block"].nunique(), desc="Verarbeite Blöcke"):
 
         #papers = sorted( set(block_df["paperID_1"]).union(block_df["paperID_2"])  )
         papers = sorted(set(block_df["author_record_1"]).union(block_df["author_record_2"]))
@@ -82,10 +84,10 @@ if __name__ == "__main__":
 
     PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
-    output_filename = "distance_matrices_3.pkl"
+    output_filename = "dblp_test_full_dblp_train.pkl"
     output_file = PROJECT_ROOT / "data" / "DistanzMatrizen" / output_filename
 
-    prediction_file_name = "pred6_2007.csv"
+    prediction_file_name = "DBLP_test_full_DBLP_train.csv"
     input_file = PROJECT_ROOT / "data" / "PredictedSimilarities" / prediction_file_name
 
     createDistMatrix(input_file, output_file)

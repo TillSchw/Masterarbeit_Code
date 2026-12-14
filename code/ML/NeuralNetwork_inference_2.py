@@ -17,7 +17,7 @@ from code.ML.conventional_ML_training import saveReport
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
-def createPredictions_NN(input_file, model_path, name):
+def createPredictions_NN(input_file, model_path, name , createDistanceMatrizen=True, saveReportBool = True):
 
 
 
@@ -64,7 +64,8 @@ def createPredictions_NN(input_file, model_path, name):
 
     report_file = PROJECT_ROOT / "reports+configs" / "reports" / (name + "_report.json")
     pprint(metrics)
-    saveReport(metrics, report_file, test_file=input_file, model=model_path)
+    if saveReportBool:
+        saveReport(metrics, report_file, test_file=input_file, model=model_path)
 
     # Vorhersagen als DataFrame
     results = pd.DataFrame({
@@ -87,11 +88,11 @@ def createPredictions_NN(input_file, model_path, name):
 
     # CSV exportieren
     results.to_csv(pred_file, index=False)
+    if createDistanceMatrizen:
+        print("Erstelle Distanz Matrizen")
 
-    print("Erstelle Distanz Matrizen")
-
-    distMatrices_file = PROJECT_ROOT / "data" / "DistanzMatrizen" / (name + "_distMatrices.pkl")
-    createDistMatrix(pred_file, distMatrices_file)
+        distMatrices_file = PROJECT_ROOT / "data" / "DistanzMatrizen" / (name + "_distMatrices.pkl")
+        createDistMatrix(pred_file, distMatrices_file)
 
     return metrics
 

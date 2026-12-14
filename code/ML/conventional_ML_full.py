@@ -6,7 +6,7 @@ from pprint import pprint
 from code.Clustering.create_DistMatrix import createDistMatrix
 
 def conventionall_ML_full(name, train_file, test_file, new_model=None):
-    model_file = PROJECT_ROOT / "models" / str(name+"_model.pkl")
+    model_file = PROJECT_ROOT / "models" /"RF_Modells" /str(name+"_model.pkl")
     report_file = PROJECT_ROOT / "reports+configs" / "reports" / str(name + "_report.json")
     prediction_file = PROJECT_ROOT / "data"/ "PredictedSimilarities" / str(name +"_pred.csv")
 
@@ -47,10 +47,10 @@ if __name__ == "__main__":
 
     test_file = PROJECT_ROOT / "data" / "TrainingData" / str(basis_name+"_TEST.csv")"""
     report_file = PROJECT_ROOT / "reports+configs" / "reports" / str("RF_"+basis_name+"_test.json")
-    train_file = PROJECT_ROOT / "data" / "TrainingData" /  "fullDBLPData_TRAIN_SMALL_balanced_scaled_embeddings.csv"
-    test_file = PROJECT_ROOT / "data" / "TrainingData" / "fullDBLPData_TEST_SMALL_scaled_embeddings.csv"
+    train_file = PROJECT_ROOT / "data" / "TrainingData" /  "fullDBLPData_TRAIN_SMALL_embeddings.csv"
+    test_file = PROJECT_ROOT / "data" / "TrainingData" / "DBLP_Test_Set" / "fullDBLPData_TEST_embeddings_1.csv"
     """train_file =  PROJECT_ROOT / "data" / "TrainingData" / "PubMed_TRAIN.csv"
     test_file = PROJECT_ROOT / "data" / "TrainingData" / "PubMed_TEST.csv"
     """
 
-    conventionall_ML_full("DBLP_RF",train_file, test_file )
+    conventionall_ML_full(basis_name,train_file, test_file )

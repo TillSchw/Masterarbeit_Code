@@ -58,7 +58,7 @@ def convertS2AND_full(basis_name, signatures_input_file ,paper_input_file):
 
     #Embeddings hinzufügen
     print("Embeddings hinzufügen...")
-    embedding_file = embedding_path = PROJECT_ROOT / "data" / "Embeddings" / (basis_name+"_Embeddings.pkl")
+    embedding_file = PROJECT_ROOT / "data" / "Embeddings" / (basis_name+"_Embeddings.pkl")
     fullMetrik_file_with_embeddings = PROJECT_ROOT /"data"/"TrainingData"/"TrainingData_2"/(basis_name+"_all+embeddings.csv")
 
     createEmbeddings(paper_newFormat_file_trim, embedding_file)

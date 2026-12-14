@@ -3,8 +3,8 @@ from pathlib import Path
 from enum import Enum, auto
 import json
 import pyandre
-from scipy.cluster.hierarchy import weighted
 
+import math
 
 class Metric(Enum):
     ACP = "ACP"
@@ -44,6 +44,11 @@ def evaluate_Clustering_file(cluster_file, output_file, single = True, pool = Fa
         weighted_aap = 0
         average_aap = 0
 
+        weighted_k = 0
+        average_k = 0
+
+        weighted_bFa = 0
+        average_bFa = 0
 
         confusionMatrix = {"TP":0,"FP":0,"TN":0,"FN":0}
 
@@ -85,7 +90,13 @@ def evaluate_Clustering_file(cluster_file, output_file, single = True, pool = Fa
                 average_aap+= block_metrics["AAP"]
                 weighted_aap += block_metrics["Number of Records"] * block_metrics["AAP"]
 
+            if Metric.K in metriken:
+                average_k+= block_metrics["K"]
+                weighted_k += block_metrics["Number of Records"] * block_metrics["K"]
 
+            if Metric.bFa in metriken:
+                average_bFa+= block_metrics["bFa"]
+                weighted_bFa += block_metrics["Number of Records"] * block_metrics["bFa"]
 
 
         if Metric.ACP in metriken:
@@ -95,6 +106,14 @@ def evaluate_Clustering_file(cluster_file, output_file, single = True, pool = Fa
         if Metric.AAP in metriken:
             results["Gesamt-Metriken"]["Average_AAP"] = average_aap / len(cluster_data.keys())
             results["Gesamt-Metriken"]["Weighted_AAP"] = weighted_aap/ count_records
+
+        if Metric.K in metriken:
+            results["Gesamt-Metriken"]["Average_K"] = average_k / len(cluster_data.keys())
+            results["Gesamt-Metriken"]["Weighted_K"] = weighted_k / count_records
+
+        if Metric.bFa in metriken:
+            results["Gesamt-Metriken"]["Average_bFa"] = average_bFa / len(cluster_data.keys())
+            results["Gesamt-Metriken"]["Weighted_bFa"] = weighted_bFa / count_records
 
         results["Gesamt-Metriken"]["Konfusions-Matrix-unreine-Profil-Erkennung"] = confusionMatrix
 
@@ -220,6 +239,9 @@ def evaluateClustering_block(true_clusters, pred_clusters,metriken = {Metric.ACP
 
     if Metric.K in metriken:
         results["K"]=  result.compute_k()
+
+        #print("K-Pyandre:", result.compute_k() )
+        #print("K-berechnet:",math.sqrt(results["ACP"]*results["AAP"]) )
 
     if Metric.AAP in metriken:
         results["bFa"]= result.compute_bfa()

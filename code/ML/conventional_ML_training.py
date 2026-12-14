@@ -37,7 +37,7 @@ def trainModell(train_file, model_file,
     X_train = df.drop(METADATA_COLUMNS, axis=1)
     y_train = df["label"]                # target label
 
-
+    print(X_train.columns.tolist())
 
 
     print("Trainingsdatei: ", train_file)
@@ -45,20 +45,8 @@ def trainModell(train_file, model_file,
     print("Train size:", X_train.shape)
 
 
-    # 4. Create Random Forest model
-    """model = RandomForestClassifier(
-        n_estimators=100,   # number of trees
-        random_state=42
-    )""" # Wird EXTREM Groß
-
-
-
     # 5. Train model
     model.fit(X_train, y_train)
-
-
-
-
 
     #Modell abspeichern name_model = name +"_"+ timestamp +".pkl"
 
@@ -108,6 +96,14 @@ if __name__ == "__main__":
 
 
     PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+
+    names = ["Arnetminer","KISTI","PubMed","QIAN","zbMATH"]
+
+    """for name in names:
+        model_file = PROJECT_ROOT / "models" /"RF_Modells" /("RF_"+ name +".pkl")
+        train_file = PROJECT_ROOT / "data" / "TrainingData" / (name+"_TRAIN.csv")
+        trainModell(train_file, model_file)"""
+    """
     model_file = PROJECT_ROOT / "models" / "RF_zbMATH.pkl"
     train_file = PROJECT_ROOT /"data" / "TrainingData" / "zbMATH_TRAIN.csv"
     test_file = PROJECT_ROOT /"data" /"TrainingData" / "zbMATH_VAL.csv"
@@ -117,4 +113,9 @@ if __name__ == "__main__":
     metrics = evaluateModell(model,test_file)
     pprint(metrics)
     saveReport(metrics, report_file, train_file=train_file, test_file=test_file,model=model)
+    """
 
+    train_file = PROJECT_ROOT / "data" / "TrainingData" / "fullDBLPData_TRAIN_SMALL_embeddings.csv"
+    name = "DBLP"
+    model_file = PROJECT_ROOT / "models" / "RF_Modells" / ("RF_" + name + ".pkl")
+    trainModell(train_file, model_file)
