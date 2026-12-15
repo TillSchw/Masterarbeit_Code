@@ -10,7 +10,9 @@ from pprint import pprint
 from code.Clustering.create_DistMatrix import createDistMatrix
 from code.Hilfsprogramme.uniteCSV_Files import combine_csv_files
 
-
+#Anmerkung zu Split:
+#Den ganzen Testdatensatz des dhdd Datensatzes auf einmal einzulesen und für Vorhersagen zu verwenden hat nicht gut funktioniert
+#=>Dieser wurde in eine Reihe kleinerer einzelner CSV-Dateien aufgespalten, die jeweils einzeln aufgerufen wurden
 
 def run_multiple_inferences_RF(test_datasets, modelle,report_output_file, isNotSplit = True):
     metrics_dict = {}
@@ -102,21 +104,21 @@ def save_metrics_to_csv(metrics_dict, output_file="results.csv"):
 
 if __name__ == "__main__":
     PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
-
+    """
     test_datasets = {
         f"DBLP_test_{x}": PROJECT_ROOT / "data" / "TrainingData" /
                          "DBLP_Test_Set" / f"fullDBLPData_TEST_embeddings_{x}.csv"
 
         for x in range(1, 207) #207
-    }
+    }"""
 
      #"DBLP_test" :  PROJECT_ROOT / "data" / "TrainingData" / "fullDBLPData_TEST_SMALL_scaled_embeddings.csv"
-    """test_datasets = {
+    test_datasets = {
                       "Arnetminer_test" : PROJECT_ROOT / "data" / "TrainingData" / "Arnetminer_TEST.csv",
                       "KISTI_test": PROJECT_ROOT / "data" / "TrainingData" / "KISTI_TEST.csv",
                     "PubMed_test": PROJECT_ROOT / "data" / "TrainingData" / "PubMed_TEST.csv",
                     "QIAN_test": PROJECT_ROOT / "data" / "TrainingData" / "QIAN_TEST.csv",
-                    "zbMATH_test" : PROJECT_ROOT / "data" / "TrainingData" / "zbMATH_TEST.csv", }"""
+                    "zbMATH_test" : PROJECT_ROOT / "data" / "TrainingData" / "zbMATH_TEST.csv", }
 
      #= {"DBLP_train": PROJECT_ROOT / "models" / "RF_Modells" / "config_DBLP_s_mediumNN_final.pth"}
     RF_modelle = {"DBLP_train": PROJECT_ROOT / "models" / "RF_Modells"/ "RF_DBLP.pkl",
@@ -128,4 +130,4 @@ if __name__ == "__main__":
 
     report_output_file =  PROJECT_ROOT / "results" / "RF_DBLP_TEST_NEU.csv"
 
-    run_multiple_inferences_RF(test_datasets, RF_modelle, report_output_file,isNotSplit=False)
+    run_multiple_inferences_RF(test_datasets, RF_modelle, report_output_file,isNotSplit=True)

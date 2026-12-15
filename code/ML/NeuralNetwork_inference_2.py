@@ -18,8 +18,7 @@ from code.ML.conventional_ML_training import saveReport
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
 def createPredictions_NN(input_file, model_path, name , createDistanceMatrizen=True, saveReportBool = True):
-
-
+    
 
     dataset = CSVDataset(input_file)
     print("Daten geladen")

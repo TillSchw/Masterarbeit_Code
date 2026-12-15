@@ -10,7 +10,7 @@ from tqdm.auto import tqdm
 
 
 def createDistMatrix(input_file,output_file):
-
+    #Code mithilfe von ChatGPT erzeugt
     df = pd.read_csv(input_file)
 
     df["author_record_1"] = df["paperID_1"].astype(str) + "#" + df["position_1"].astype(str)

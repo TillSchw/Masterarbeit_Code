@@ -27,7 +27,8 @@ def run_multiple_inferences(test_datasets, modelle,report_output_file):
 
     save_metrics_to_csv(metrics_dict,report_output_file)
 
-
+#Die Split Methode fügt alle produzierten Ergebnisse zu einer Datei zusammen
+#Hilfreich, da dhdd Testdatei zu groß
 def run_multiple_inferences_split(test_datasets, modelle, report_output_file):
     metrics_dict = {}
     for model in modelle:

@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 
 def combine_csv_files(file_list, output_file):
+    # Code mit ChatGPT erzeugt
     """
     Führt mehrere CSV-Dateien zu einer Datei zusammen.
 

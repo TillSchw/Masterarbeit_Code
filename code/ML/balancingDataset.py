@@ -8,7 +8,7 @@ import sys
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 dataPath = PROJECT_ROOT /"data"/"TrainingData"
 
-
+#Code mit ChatGPT erzeugt
 
 def print_label_distribution(csvFile):
 
@@ -99,26 +99,26 @@ def balance_positive_samples(
 
 
 
+if __name__ == "__main__":
+    if len(sys.argv) >= 2:
+        inputMode = int(sys.argv[1])
 
-if len(sys.argv) >= 2:
-    inputMode = int(sys.argv[1])
+        if inputMode == 2:
 
-    if inputMode == 2:
+            inputfile = dataPath/sys.argv[2]
+            outputfile = dataPath/sys.argv[3]
+            if len(sys.argv) == 4:
+                balance_positive_samples(inputfile,outputfile)
+            if len(sys.argv) == 5:
+                balance_positive_samples(inputfile,outputfile,float(sys.argv[4]))
+            if len(sys.argv) == 6:
+                balance_positive_samples(inputfile,outputfile,float(sys.argv[4]),int(sys.argv[5]))
 
-        inputfile = dataPath/sys.argv[2]
-        outputfile = dataPath/sys.argv[3]
-        if len(sys.argv) == 4:
-            balance_positive_samples(inputfile,outputfile)
-        if len(sys.argv) == 5:
-            balance_positive_samples(inputfile,outputfile,float(sys.argv[4]))
-        if len(sys.argv) == 6:
-            balance_positive_samples(inputfile,outputfile,float(sys.argv[4]),int(sys.argv[5]))
+
+        else:
+            print_label_distribution(dataPath/sys.argv[2])
+
 
 
     else:
-        print_label_distribution(dataPath/sys.argv[2])
-
-
-
-else:
-    print("Keine Argument Übergeben")
+        print("Keine Argument Übergeben")

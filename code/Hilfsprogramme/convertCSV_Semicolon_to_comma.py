@@ -4,6 +4,8 @@ import pandas as pd
 
 
 def convert_csv_files_to_comma():
+    #Generiert mit Hilfe von ChatGPT
+
     PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
     data_path = PROJECT_ROOT / "data" / "TrainingData"
 

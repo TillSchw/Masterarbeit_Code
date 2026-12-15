@@ -16,7 +16,7 @@ from pathlib import Path
 
 
 def createTrainingConfigs1(config_model, output_dir, variations):
-
+    #Teile des Codes mit ChatGPT erzeugt
     #Modell Config (JSON File) wird eingelesen
     with open(config_model, "r", encoding="utf-8") as file:
         model_config = json.load(file)

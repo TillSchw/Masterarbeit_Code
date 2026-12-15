@@ -7,7 +7,7 @@
 import json
 from pathlib import Path
 
-
+#Code mit ChatGPT erzeugt
 def split_blocks(input_path: str|Path, output_path: str|Path, max_entries: int = 5000) -> None:
     """
     Liest eine JSON-Datei mit train_blocks, test_blocks und validation_blocks

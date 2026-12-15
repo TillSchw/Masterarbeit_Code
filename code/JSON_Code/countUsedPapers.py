@@ -6,7 +6,7 @@ from pathlib import Path
 # #Gibt es eine Stelle wo über alle Paper drüber iteriert wird? Weil es jetzt in einer Reihe mit den anderen Papern steht
 #Alternative: Erstelle neue Datei, die nicht über die nicht verwendeten Paper verfügt
 
-
+#Teile des Codes mit ChatGPT erzeugt
 
 def countUsedPapers(paper_file,cluster_file):
     # Erste JSON-Datei einlesen

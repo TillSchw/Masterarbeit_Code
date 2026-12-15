@@ -11,6 +11,8 @@ from datetime import datetime
 
 #Wenn von der Kommandozeile aufgerufen: 1. Argument: Name der Datei in NewJSONFormatData, 2. Argument: Name der Datei der Embeddings
 
+#Teilweise mit ChatGPT erzeugt
+
 def createEmbeddings(data_path, embedding_path):
     MODEL_NAME = "allenai/specter2_base"
     print("device: " + ("cuda" if torch.cuda.is_available() else "cpu"))

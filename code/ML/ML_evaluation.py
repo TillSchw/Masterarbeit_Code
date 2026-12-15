@@ -103,5 +103,5 @@ def calculateMetrics_NN(y_true, y_pred, threshold=0.5):
         "F1": f1_score(y_true, y_pred_binary, zero_division=0),
         "AUC": roc_auc_score(y_true, y_pred_scores)
     }
-
+    
     return metrics

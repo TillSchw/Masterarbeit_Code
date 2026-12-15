@@ -21,9 +21,7 @@ class Model(nn.Module):
         else: # Der * "entpackt" die Liste der übergebenen Komponenten
             self.net = nn.Sequential(*getNeuralNetComponents(description,input_dim))
 
-
-
-
+    
 
 
 
@@ -60,7 +58,7 @@ def getLayer(layer, input_dim):
 
 """
 def getLayer(layer, input_dim = None): #Generell keine überladungen in Python
-
+    #Nur die Layer umgesetzt, die ich in der Masterarbeit benötigt habe
     if not input_dim is None:
         if layer["layerType"]=="Linear":
             return nn.Linear(input_dim, layer["outputDim"])
@@ -181,6 +179,7 @@ def test_more_metrics(dataloader, model, loss_fn, isVal_Dataset = True):
 
     test_loss = 0.0
 
+    #Zusätzliche Metriken sind von ChatGPT generiert
     # Confusion Matrix Counter
     TP, TN, FP, FN = 0, 0, 0, 0
 

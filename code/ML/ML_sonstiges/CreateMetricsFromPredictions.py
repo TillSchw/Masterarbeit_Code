@@ -52,4 +52,4 @@ if __name__ == "__main__":
      }
     for dataset in datasets:
         datasets[dataset]["Metriken"] = createReportFromMetrics(datasets[dataset]["pred_file"])
-    save_metrics_to_csv(datasets, output_file="../../results/resultsFinal/ALL_DBLP_RF_AND_NN.csv")
+    save_metrics_to_csv(datasets, output_file="../../../results/resultsFinal/ALL_DBLP_RF_AND_NN.csv")

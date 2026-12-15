@@ -56,7 +56,7 @@ def clusteringResultsToCSV(results, outputfile):
             writer.writerow(row) """
 
 def clusteringResultsToCSV(results, outputfile):
-
+    #CSV Code ist ChatGPT generiert
     if not results:
         print("Keine Clustering-Ergebnisse vorhanden.")
         return
@@ -112,7 +112,7 @@ def clusteringResultsToCSV(results, outputfile):
 
             writer.writerow(row)
 def runMultipleClustering(directory, outputfile, typeModell):
-    #Wie durchs directory iterieren
+    #Code ist etwas idiosynkratisch aufgebaut
 
     results = {}
 
@@ -121,14 +121,14 @@ def runMultipleClustering(directory, outputfile, typeModell):
         file = os.path.join(directory, filename)
 
 
-        split_filename = filename.split("_")
+        split_filename = filename.split("_")# Baut auf der von mir verwendeten Namensgebung der Dateien auf
 
 
         results[filename] = {}
         results[filename]["Modell_Trainingsatz"] = split_filename[2]
         results[filename]["Testdatensatz"] = split_filename[0]
 
-        gt_file = ground_truth_dict[split_filename[0]]
+        gt_file = ground_truth_dict[split_filename[0]] #Weiter oben in der Datei festgelegt
         name = typeModell+"_Train_"+split_filename[2] +"_Test_" +split_filename[0]
         results[filename]["Metriken"] = clusteringStart2Finish(name, file,gt_file,create_report=False,pool=False)
 

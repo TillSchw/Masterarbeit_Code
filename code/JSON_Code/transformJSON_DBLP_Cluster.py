@@ -3,7 +3,7 @@ from pathlib import Path
 
 
 
-def transformJSON_DBLP_Paper(inputfile,outputfile):
+def transformJSON_DBLP_Cluster(inputfile,outputfile):
     with open(inputfile, 'r') as file:
         data = json.load(file)
         counter = 0
@@ -44,4 +44,4 @@ if __name__ == "__main__":
     PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
     input_path = PROJECT_ROOT /"data"/"OriginalData"/"disambiguation_data.json"
     output_path = PROJECT_ROOT /"data"/"NewJSONFormatData"/"dblp_cluster_full_final.json"
-    transformJSON_DBLP_Paper(input_path,output_path)
+    transformJSON_DBLP_Cluster(input_path,output_path)

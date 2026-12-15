@@ -31,7 +31,7 @@ import sys
 
 
 def trainNeuralNetwork(config_file):
-
+    
 
     #Abgeleitete Daten
     #Namen/Ordner für Modelle (jeweils+Timestamp)
